@@ -14,10 +14,12 @@ class BlueCarbonCalculationsClass extends BaseCalculation {
         2100: '2100-2800',
         2800: '2800-3500',
       });
+    // bestEffort is only a safeguard for polygons above maxPixels; expected custom areas stay
+    // well below it, so the reduction runs at 30 m.
     const reducerOpt = {
       geometry: feature.geometry(),
       scale: 30,
-      maxPixels: 256 * 256 * 16,
+      maxPixels: 1e9,
       bestEffort: true
     }
     const image = ee.Image(this.dataAsset.getEEAsset()
@@ -41,7 +43,8 @@ class BlueCarbonCalculationsClass extends BaseCalculation {
           })
     const from = ee.List(['agb_co2e', 'soc_co2e','total_co2e'])
     const to = ee.List(['agb', 'soc', 'toc'])
-    const totals = image.select(from).reduceRegion({
+    // Bands are densities (t CO2e/ha): weight each pixel by its area in ha so the sums are in t CO2e.
+    const totals = image.select(from).multiply(ee.Image.pixelArea().divide(10000)).reduceRegion({
       ...reducerOpt,
       reducer: ee.Reducer.sum(),
     }).rename(from, to)
