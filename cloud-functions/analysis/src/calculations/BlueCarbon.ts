@@ -23,11 +23,17 @@ class BlueCarbonCalculationsClass extends BaseCalculation {
     const image = ee.Image(this.dataAsset.getEEAsset()
                     .sort('system:index', false)
                     .first());
-    const reducers = ee.Reducer.fixedHistogram({'min':0,'max':3500,'steps':5})
+    // The last bucket is widened to 2800-6000 so pixels above 3500 t CO2e/ha (v4 data reaches
+    // ~5469) are no longer dropped. Its label ('2800-3500') is intentionally unchanged for now.
+    const reducers = ee.Reducer.fixedHistogram({'min':0,'max':2800,'steps':4})
+      .combine({
+        reducer2: ee.Reducer.fixedHistogram({'min':2800,'max':6000,'steps':1})
+          .setOutputs(['second']),
+        outputPrefix: '',
+        sharedInputs: true
+      }).setOutputs(['first', 'second'])
 
-    // const bands = ee.List(['total_co2e'])  image.bandNames()
-    // const reducerNames = [] //reducers.getOutputs()
-    const out_names = ee.List(['total_co2e']) // _getOutNames
+    const out_names = ee.List(['total_co2e_first', 'total_co2e_second'])
     const histogram = image.select('total_co2e')
           .reduceRegion({
             ...reducerOpt,
@@ -61,7 +67,9 @@ function _formatOutput(im: ee.Image, elm: ee.Dictionary, out_names, histogramBuc
   const year = ee.Number.parse(ee.String(im.id()).split('_').get(-1))
   const histogram = ee.List(_remapHistogram(
     elm.getArray(out_names.get(0)),
-    histogramBucket));
+    histogramBucket)).cat(ee.List(_remapHistogram(
+    elm.getArray(out_names.get(1)),
+    histogramBucket)));
 
   return ee.Dictionary({
     'metadata':  ee.Dictionary({
