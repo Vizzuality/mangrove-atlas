@@ -250,7 +250,7 @@ const widgets_prod = [
     categoryIds: [
       'distribution_and_change',
       'ecosystem_services',
-      'climate_and_polity',
+      'climate_and_policy',
       'restoration_and_conservation',
       'contextual_layers',
       'all_datasets',
