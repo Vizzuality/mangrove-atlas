@@ -65,6 +65,8 @@ export type UserSitesResponse = {
     '9': 'public' | 'private';
     '10': 'public' | 'private';
   };
+  /** MRTT training/demo site. Missing on older sites; only `true` hides the site. */
+  training?: boolean | null;
 }[];
 
 type Bounds = {
@@ -147,11 +149,15 @@ export const parseSiteGeometries = (rows: MRTTSiteGeometryRow[]): MRTTSiteGeomet
   return out;
 };
 
+/** Training sites are MRTT practice data and must not show up in the platform. */
+export const excludeTrainingSites = (sites: UserSitesResponse = []): UserSitesResponse =>
+  sites.filter((site) => site.training !== true);
+
 export const fetchUserSites = () =>
   API.request<UserSitesResponse>({
     method: 'GET',
     url: '/sites',
-  }).then((r) => r.data);
+  }).then((r) => excludeTrainingSites(r.data));
 
 const fetchMRTTSitesGeometries = () =>
   API.request<MRTTSitesGeometryResponse>({
