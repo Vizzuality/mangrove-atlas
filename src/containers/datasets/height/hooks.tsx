@@ -227,15 +227,16 @@ export function useMangroveHeight(
   };
 }
 
-// One year per source: mapbox treats multiple `tiles` URLs as mirrors of the
-// same tileset and picks one at random per tile, which mixed years together.
-export function useSource(year: number): SourceProps {
+// The v4 height tileset (Simard et al.) has a single year.
+const TILESET_YEAR = 2015;
+
+export function useSource(): SourceProps {
   const tiles = [
-    `https://mangrove_atlas.storage.googleapis.com/staging/tilesets/mangrove_canopy_height-v3/${year}/{z}/{x}/{y}.png`,
+    `https://mangrove_atlas.storage.googleapis.com/staging/tilesets/mangrove_canopy_height-v4/${TILESET_YEAR}/{z}/{x}/{y}.png`,
   ];
 
   return {
-    id: 'mangrove_canopy_height-v3-source',
+    id: 'mangrove_canopy_height-v4-source',
     type: 'raster',
     tiles,
     minzoom: 0,

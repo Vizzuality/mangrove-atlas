@@ -23,7 +23,6 @@ import type { UseParamsOptions } from 'types/widget';
 
 import API, { AnalysisAPI } from 'services/api';
 
-import { years as BIOMASS_YEARS } from './constants';
 import Tooltip from './tooltip';
 import type { BiomassData, ColorKeysTypes, Data, DataResponse } from './types';
 
@@ -170,21 +169,16 @@ export function useMangroveBiomass(
   };
 }
 
+// The v4 biomass tileset (Simard et al.) has a single year, so the map does not follow the
+// widget's year.
+const TILESET_YEAR = 2025;
+
 export function useSource(): SourceProps {
-  // The year atom is only set once the widget renders; with the layer on and the
-  // widget not mounted it is null, which requested `/null/{z}/{x}/{y}` tiles.
-  const year = useAtomValue(BiomassYearSettings) ?? Math.max(...BIOMASS_YEARS);
-
-  // TO - DO: update when client provides data for more years
-  // const tiles = years.map<string>((year: number) => {
-  //   return `https://mangrove_atlas.storage.googleapis.com/staging/tilesets/mangrove_aboveground_biomass-v3/${year}/{z}/{x}/{y}.png`;
-  // });
-
   return {
     id: 'aboveground_biomass-source',
     type: 'raster',
     tiles: [
-      `https://mangrove_atlas.storage.googleapis.com/staging/tilesets/mangrove_aboveground_biomass-v3/${year}/{z}/{x}/{y}.png`,
+      `https://mangrove_atlas.storage.googleapis.com/staging/tilesets/mangrove_aboveground_biomass-v4/${TILESET_YEAR}/{z}/{x}/{y}.png`,
     ],
     minzoom: 0,
     maxzoom: 12,
