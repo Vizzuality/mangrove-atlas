@@ -14,20 +14,28 @@ class BlueCarbonCalculationsClass extends BaseCalculation {
         2100: '2100-2800',
         2800: '2800-3500',
       });
+    // bestEffort is only a safeguard for polygons above maxPixels; expected custom areas stay
+    // well below it, so the reduction runs at 30 m.
     const reducerOpt = {
       geometry: feature.geometry(),
       scale: 30,
-      maxPixels: 256 * 256 * 16,
+      maxPixels: 1e9,
       bestEffort: true
     }
     const image = ee.Image(this.dataAsset.getEEAsset()
                     .sort('system:index', false)
                     .first());
-    const reducers = ee.Reducer.fixedHistogram({'min':0,'max':3500,'steps':5})
+    // The last bucket is widened to 2800-6000 so pixels above 3500 t CO2e/ha (v4 data reaches
+    // ~5469) are no longer dropped. Its label ('2800-3500') is intentionally unchanged for now.
+    const reducers = ee.Reducer.fixedHistogram({'min':0,'max':2800,'steps':4})
+      .combine({
+        reducer2: ee.Reducer.fixedHistogram({'min':2800,'max':6000,'steps':1})
+          .setOutputs(['second']),
+        outputPrefix: '',
+        sharedInputs: true
+      }).setOutputs(['first', 'second'])
 
-    // const bands = ee.List(['total_co2e'])  image.bandNames()
-    // const reducerNames = [] //reducers.getOutputs()
-    const out_names = ee.List(['total_co2e']) // _getOutNames
+    const out_names = ee.List(['total_co2e_first', 'total_co2e_second'])
     const histogram = image.select('total_co2e')
           .reduceRegion({
             ...reducerOpt,
@@ -35,7 +43,8 @@ class BlueCarbonCalculationsClass extends BaseCalculation {
           })
     const from = ee.List(['agb_co2e', 'soc_co2e','total_co2e'])
     const to = ee.List(['agb', 'soc', 'toc'])
-    const totals = image.select(from).reduceRegion({
+    // Bands are densities (t CO2e/ha): weight each pixel by its area in ha so the sums are in t CO2e.
+    const totals = image.select(from).multiply(ee.Image.pixelArea().divide(10000)).reduceRegion({
       ...reducerOpt,
       reducer: ee.Reducer.sum(),
     }).rename(from, to)
@@ -61,7 +70,9 @@ function _formatOutput(im: ee.Image, elm: ee.Dictionary, out_names, histogramBuc
   const year = ee.Number.parse(ee.String(im.id()).split('_').get(-1))
   const histogram = ee.List(_remapHistogram(
     elm.getArray(out_names.get(0)),
-    histogramBucket));
+    histogramBucket)).cat(ee.List(_remapHistogram(
+    elm.getArray(out_names.get(1)),
+    histogramBucket)));
 
   return ee.Dictionary({
     'metadata':  ee.Dictionary({
