@@ -98,7 +98,7 @@ export function useSource(): SourceProps {
     id: 'blue-carbon-source',
     type: 'raster',
     tiles: [
-      'https://mangrove_atlas.storage.googleapis.com/tilesets/toc_co2eha-1_2016_z0z12/{z}/{x}/{y}.png',
+      'https://mangrove_atlas.storage.googleapis.com/staging/tilesets/mangrove_blue_carbon-v4/2025/{z}/{x}/{y}.png',
     ],
     minzoom: 0,
     maxzoom: 12,
