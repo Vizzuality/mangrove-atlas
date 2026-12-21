@@ -6,7 +6,27 @@ import { indicatorInfo } from './constants';
 
 ## Overview:
 
-<p>{indicatorInfo(props.indicator).overview}</p>
+<p>
+  {indicatorInfo(props.indicator).overview}
+  {indicatorInfo(props.indicator).dataUrl && (
+    <>
+      {' '}
+      See{' '}
+      <a
+        href="https://www.nature.com/articles/s43247-025-02229-w#Sec21"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        zu Ermgassen et al. 2025
+      </a>{' '}
+      for additional details and visit{' '}
+      <a href={indicatorInfo(props.indicator).dataUrl} target="_blank" rel="noopener noreferrer">
+        this site
+      </a>{' '}
+      to download the data.
+    </>
+  )}
+</p>
 
 ## Reference:
 

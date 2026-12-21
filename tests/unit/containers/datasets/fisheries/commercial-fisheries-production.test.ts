@@ -26,3 +26,12 @@ describe('indicatorInfo', () => {
     expect(INDICATOR_INFO.bivalve.overview).toContain('one species of bivalve');
   });
 });
+
+describe('dataUrl', () => {
+  it('links the bivalve data download only', () => {
+    expect(INDICATOR_INFO.bivalve.dataUrl).toBe('https://doi.org/10.5281/zenodo.14965669');
+    expect(INDICATOR_INFO.finfish.dataUrl).toBeUndefined();
+    expect(INDICATOR_INFO.crab.dataUrl).toBeUndefined();
+    expect(INDICATOR_INFO.shrimp.dataUrl).toBeUndefined();
+  });
+});
