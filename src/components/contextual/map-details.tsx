@@ -51,13 +51,12 @@ const MapDetails = () => {
               'text-brand-800 font-semibold': checked,
             })}
           >
-            {/* Figma "Selector.Checkbox": 12px, white, 0.5px black/85 border, 2px radius. */}
             <CheckboxPrimitive.Root
               id={`map-details-${id}`}
               data-testid={`map-details-${id}`}
               checked={checked}
               onCheckedChange={(value) => onChange(value === true)}
-              className="inline-flex size-3 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border-[0.5px] border-black/85 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 data-[state=checked]:bg-black/85"
+              className="data-[state=checked]:bg-brand-800 data-[state=checked]:border-brand-800 inline-flex size-3 shrink-0 cursor-pointer items-center justify-center rounded-xs border-[0.5px] border-black/85 bg-white focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <CheckboxPrimitive.Indicator className="flex size-2 items-center justify-center text-white">
                 <CHECK_SVG className="size-full fill-current" aria-hidden="true" />
