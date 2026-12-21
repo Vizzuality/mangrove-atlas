@@ -1,3 +1,5 @@
+import cn from '@/lib/classnames';
+
 import { useSyncAdminBoundaries, useSyncMapLabels, useSyncRoads } from '@/store/map-settings';
 
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
@@ -42,24 +44,27 @@ const MapDetails = () => {
   return (
     <ul className="space-y-2 text-sm leading-none text-black/85">
       {options.map(({ id, label, checked, onChange }) => (
-        <li key={id} className="flex items-center space-x-2">
-          {/* Figma "Selector.Checkbox": 12px, white, 0.5px black/85 border, 2px radius. */}
-          <CheckboxPrimitive.Root
-            id={`map-details-${id}`}
-            data-testid={`map-details-${id}`}
-            checked={checked}
-            onCheckedChange={(value) => onChange(value === true)}
-            className="inline-flex size-3 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border-[0.5px] border-black/85 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 data-[state=checked]:bg-black/85"
-          >
-            <CheckboxPrimitive.Indicator className="flex size-2 items-center justify-center text-white">
-              <CHECK_SVG className="size-full fill-current" aria-hidden="true" />
-            </CheckboxPrimitive.Indicator>
-          </CheckboxPrimitive.Root>
+        <li key={id}>
+          {/* Whole row is clickable: the label wraps the checkbox. */}
           <label
             htmlFor={`map-details-${id}`}
-            className={checked ? 'text-brand-800 cursor-pointer font-semibold' : 'cursor-pointer'}
+            className={cn('flex cursor-pointer items-center space-x-2', {
+              'text-brand-800 font-semibold': checked,
+            })}
           >
-            {label}
+            {/* Figma "Selector.Checkbox": 12px, white, 0.5px black/85 border, 2px radius. */}
+            <CheckboxPrimitive.Root
+              id={`map-details-${id}`}
+              data-testid={`map-details-${id}`}
+              checked={checked}
+              onCheckedChange={(value) => onChange(value === true)}
+              className="inline-flex size-3 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border-[0.5px] border-black/85 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 data-[state=checked]:bg-black/85"
+            >
+              <CheckboxPrimitive.Indicator className="flex size-2 items-center justify-center text-white">
+                <CHECK_SVG className="size-full fill-current" aria-hidden="true" />
+              </CheckboxPrimitive.Indicator>
+            </CheckboxPrimitive.Root>
+            <span>{label}</span>
           </label>
         </li>
       ))}
