@@ -13,7 +13,6 @@ type MapDetailOption = {
   onChange: (checked: boolean) => void;
 };
 
-/** Labels, admin boundaries and roads toggles in Basemap settings. */
 const MapDetails = () => {
   const [labels, setLabels] = useSyncMapLabels();
   const [boundaries, setBoundaries] = useSyncAdminBoundaries();
@@ -44,7 +43,6 @@ const MapDetails = () => {
     <ul className="space-y-2 text-sm leading-none text-black/85">
       {options.map(({ id, label, checked, onChange }) => (
         <li key={id}>
-          {/* Whole row is clickable: the label wraps the checkbox. */}
           <label
             htmlFor={`map-details-${id}`}
             className={cn('flex cursor-pointer items-center space-x-2', {

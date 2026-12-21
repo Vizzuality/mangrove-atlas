@@ -9,15 +9,12 @@ import { OVERLAY_STYLES, overlayPrefix, type OverlayStyleId } from './sources';
 
 export type OverlayStyle = {
   sources: { id: string; spec: SourceSpecification }[];
-  /** `studioId` is the layer id in Mapbox Studio, used to pick layers per overlay. */
   layers: { studioId: string; layer: LayerProps }[];
 };
 
-/** mapbox://styles/{user}/{id} → Styles API URL. */
 const styleApiUrl = (styleUrl: string) =>
   `https://api.mapbox.com/styles/v1/${styleUrl.replace('mapbox://styles/', '')}?access_token=${env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN}`;
 
-/** Copies the style's sources and layers with prefixed ids so they can sit in the basemap. */
 const toOverlayStyle = (id: OverlayStyleId, style: StyleSpecification): OverlayStyle => {
   const prefix = overlayPrefix(id);
 
@@ -26,7 +23,6 @@ const toOverlayStyle = (id: OverlayStyleId, style: StyleSpecification): OverlayS
       id: `${prefix}${sourceId}`,
       spec,
     })),
-    // A Studio style usually starts with an opaque background, which would hide the basemap.
     layers: (style.layers ?? [])
       .filter((layer) => layer.type !== 'background')
       .map((layer) => {

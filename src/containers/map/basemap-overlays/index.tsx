@@ -14,13 +14,8 @@ import {
   type OverlayStyleId,
 } from './sources';
 
-// Top of the stack first: labels > boundaries > roads.
 const STACK = [...BASEMAP_OVERLAY_IDS].reverse();
 
-/**
- * One hidden anchor per contextual layer, chained with beforeId under `beforeId`
- * (the lowest widget layer anchor), so they sit above the basemap and below widget layers.
- */
 const OverlayAnchors = ({ beforeId }: { beforeId: string }) => (
   <>
     {STACK.map((id, i) => (
@@ -41,7 +36,6 @@ const OverlayAnchors = ({ beforeId }: { beforeId: string }) => (
   </>
 );
 
-/** Sources of one Studio style, shared by every overlay that reads from it. */
 const StyleSources = ({ data }: { data: OverlayStyle }) => (
   <>
     {data.sources.map(({ id, spec }) => (
@@ -50,7 +44,6 @@ const StyleSources = ({ data }: { data: OverlayStyle }) => (
   </>
 );
 
-/** Contextual labels, admin boundaries and roads from Basemap settings. */
 const BasemapOverlays = ({ beforeId }: { beforeId: string }) => {
   const [roads] = useSyncRoads();
   const [boundaries] = useSyncAdminBoundaries();

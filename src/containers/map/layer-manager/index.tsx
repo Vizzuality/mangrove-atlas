@@ -49,8 +49,6 @@ const LayerManagerContainer = () => {
     (l) => l.id
   );
 
-  // Stack, top to bottom: widget layers, contextual layers, background imagery, basemap.
-  // Each layer goes before the anchor of the one above it.
   const widgetLayers = LAYERS_FILTERED.filter((l) => !isBackgroundLayer(l));
   const WIDGETS_BOTTOM_ID = widgetLayers.length ? `${widgetLayers.at(-1)}-bg` : 'custom-layers';
   const getBeforeId = (i: number) => {
@@ -98,9 +96,6 @@ const LayerManagerContainer = () => {
           )
       )}
 
-      {/* Contextual layers (labels, boundaries, roads): above background imagery and the
-          basemap, below every widget layer. Rendered between the two anchor groups
-          because each one's beforeId must already exist. */}
       <BasemapOverlays beforeId={WIDGETS_BOTTOM_ID} />
 
       {LAYERS_FILTERED.map(
