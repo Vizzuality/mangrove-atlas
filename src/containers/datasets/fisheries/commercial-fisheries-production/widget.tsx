@@ -1,10 +1,13 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import cn from '@/lib/classnames';
 import { formatAxis } from '@/lib/format';
 import { normalize } from '@/lib/utils';
 
 import { useSyncActiveLayers } from '@/store/layers';
+import { commercialFisheriesIndicatorAtom } from '@/store/widgets/commercial-fisheries';
+
+import { useAtom } from 'jotai';
 
 import WidgetHeader from '@/containers/widget/header';
 import NoData from '@/containers/widgets/no-data';
@@ -46,7 +49,7 @@ const cmp = (a: string, b: string) => {
 };
 
 const CommercialFisheriesProduction = () => {
-  const [selectedIndicator, setSelectedIndicator] = useState<GroupedData['indicator']>('finfish');
+  const [selectedIndicator, setSelectedIndicator] = useAtom(commercialFisheriesIndicatorAtom);
   const [, setActiveLayers] = useSyncActiveLayers();
 
   const { data, isFetched, isFetching } =
@@ -91,7 +94,7 @@ const CommercialFisheriesProduction = () => {
         return [layer, ...filtered] as Layer[];
       });
     },
-    [setActiveLayers]
+    [setActiveLayers, setSelectedIndicator]
   );
 
   const handleIndicator = useCallback(
