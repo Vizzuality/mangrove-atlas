@@ -40,7 +40,6 @@ import BASEMAPS from '@/containers/datasets/contextual-layers/basemaps';
 import type { IUCNEcoregionPopUpInfo } from '@/containers/datasets/iucn-ecoregion/types';
 import { LABELS } from '@/containers/datasets/restoration-sites/constants';
 import Helper from '@/containers/help/helper';
-import BasemapOverlays from '@/containers/map/basemap-overlays';
 import DeleteDrawingButton from '@/containers/map/delete-drawing-button';
 import Legend from '@/containers/map/legend';
 import MobileLegend from '@/containers/map/legend/mobile';
@@ -580,8 +579,6 @@ const MapContainer = ({ mapId, hideControls }: { mapId: string; hideControls?: b
         >
           {loaded && (
             <>
-              {/* Before LayerManager so its anchors sit below the data layers. */}
-              <BasemapOverlays />
               <LayerManager />
               {(isDrawingToolEnabled || uploadedGeojson) && (
                 <DrawControl

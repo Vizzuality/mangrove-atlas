@@ -23,9 +23,8 @@ const MapDetails = () => {
     {
       id: 'labels',
       label: 'Labels',
-      checked: labels !== 'none',
-      // Back to the basemap's default label colour when turned on again.
-      onChange: (checked) => setLabels(checked ? null : 'none'),
+      checked: labels,
+      onChange: (checked) => setLabels(checked),
     },
     {
       id: 'boundaries',

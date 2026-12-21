@@ -3,23 +3,37 @@ import { Layer, Source, type SourceProps } from 'react-map-gl';
 import { useSyncAdminBoundaries, useSyncMapLabels, useSyncRoads } from '@/store/map-settings';
 
 import { useOverlayStyle } from './hooks';
-import { BASEMAP_OVERLAY_IDS, overlayAnchorId, type BasemapOverlayId } from './sources';
+import {
+  BASEMAP_OVERLAY_IDS,
+  OVERLAYS_BOTTOM_ID,
+  overlayAnchorId,
+  type BasemapOverlayId,
+} from './sources';
+
+// Top of the stack first: labels > boundaries > roads.
+const STACK = [...BASEMAP_OVERLAY_IDS].reverse();
 
 /**
- * Must render before <LayerManager />: the anchors are then added before the data layers,
- * so data layers (also placed before 'custom-layers') always land above them.
+ * One hidden anchor per contextual layer, chained with beforeId under `beforeId`
+ * (the lowest widget layer anchor), so they sit above the basemap and below widget layers.
  */
-const OverlayAnchors = () => (
+const OverlayAnchors = ({ beforeId }: { beforeId: string }) => (
   <>
-    {BASEMAP_OVERLAY_IDS.map((id) => (
+    {STACK.map((id, i) => (
       <Layer
         key={id}
         id={overlayAnchorId(id)}
         type="background"
         layout={{ visibility: 'none' }}
-        beforeId="custom-layers"
+        beforeId={i === 0 ? beforeId : overlayAnchorId(STACK[i - 1])}
       />
     ))}
+    <Layer
+      id={OVERLAYS_BOTTOM_ID}
+      type="background"
+      layout={{ visibility: 'none' }}
+      beforeId={overlayAnchorId(STACK.at(-1))}
+    />
   </>
 );
 
@@ -39,8 +53,8 @@ const Overlay = ({ id, visible }: { id: BasemapOverlayId; visible: boolean }) =>
   );
 };
 
-/** Roads, admin boundaries and labels from Basemap settings, on top of the basemap. */
-const BasemapOverlays = () => {
+/** Contextual labels, admin boundaries and roads from Basemap settings. */
+const BasemapOverlays = ({ beforeId }: { beforeId: string }) => {
   const [roads] = useSyncRoads();
   const [boundaries] = useSyncAdminBoundaries();
   const [labels] = useSyncMapLabels();
@@ -48,12 +62,12 @@ const BasemapOverlays = () => {
   const visible: Record<BasemapOverlayId, boolean> = {
     roads,
     boundaries,
-    labels: labels !== 'none',
+    labels,
   };
 
   return (
     <>
-      <OverlayAnchors />
+      <OverlayAnchors beforeId={beforeId} />
       {BASEMAP_OVERLAY_IDS.map((id) => (
         <Overlay key={id} id={id} visible={visible[id]} />
       ))}

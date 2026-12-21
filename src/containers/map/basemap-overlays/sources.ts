@@ -18,3 +18,6 @@ export const overlayAnchorId = (id: BasemapOverlayId) => `basemap-overlay-${id}`
 
 /** Prefix for copied source and layer ids, so they never clash with the basemap's own. */
 export const overlayPrefix = (id: BasemapOverlayId) => `basemap-overlay-${id}:`;
+
+/** Hidden anchor under every contextual layer; background imagery goes below it. */
+export const OVERLAYS_BOTTOM_ID = 'basemap-overlays-bottom';
