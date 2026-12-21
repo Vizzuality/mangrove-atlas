@@ -12,7 +12,7 @@ const BASEMAPS = [
     id: 'light',
     type: 'basemap',
     name: 'Light',
-    url: 'mapbox://styles/globalmangrovewatch/clgp5mmhi00id01r75mtg34ep',
+    url: 'mapbox://styles/globalmangrovewatch/cm1ewp61n02i501pibyqigiq3',
   },
   {
     id: 'dark',
