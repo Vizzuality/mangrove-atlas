@@ -1,0 +1,2795 @@
+{
+  "name": "Labels Boundaries",
+  "sources": {
+    "composite": {
+      "url": "mapbox://mapbox.mapbox-streets-v8",
+      "type": "vector"
+    }
+  },
+  "layers": [
+    {
+      "id": "admin-3-4",
+      "type": "line",
+      "source": "composite",
+      "source-layer": "admin",
+      "filter": [
+        "all",
+        ["<=", ["get", "admin_level"], 1],
+        ["==", ["get", "maritime"], "false"],
+        [">=", ["get", "admin_level"], 0],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "paint": {
+        "line-color": "hsl(0, 0%, 50%)",
+        "line-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0, 3, 1],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.75, 12, 1.5],
+        "line-dasharray": [
+          "step",
+          ["zoom"],
+          ["literal", [4, 4]],
+          6,
+          ["literal", [4, 4]],
+          7,
+          ["literal", [1, 4, 6, 4]]
+        ]
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "admin-2",
+      "type": "line",
+      "source": "composite",
+      "source-layer": "admin",
+      "filter": [
+        "all",
+        ["<=", ["get", "admin_level"], 1],
+        ["==", ["get", "disputed"], "false"],
+        ["==", ["get", "maritime"], "false"],
+        ["match", ["get", "admin_level"], 0, true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "paint": {
+        "line-color": "#828282",
+        "line-opacity": 0.7
+      },
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "minzoom": 12,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-pitch-alignment": "viewport",
+        "text-max-angle": 30,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 12, 18, 16],
+        "visibility": "none"
+      },
+      "filter": [
+        "all",
+        ["match", ["get", "class"], ["canal", "river", "stream"], true, false],
+        ["match", ["get", "class"], ["canal", "river"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "waterway-label-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)"
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "id": "poi-scalerank3-LBDark",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["match", ["get", "filterrank"], [2, 3], true, false],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 11, 20, 13],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-padding": 1,
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      }
+    },
+    {
+      "id": "poi-parks-scalerank3-LBDark",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["match", ["get", "filterrank"], [2, 3], true, false],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 11, 20, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      }
+    },
+    {
+      "minzoom": 15,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 15, 10, 20, 13],
+        "text-max-angle": 30,
+        "symbol-spacing": 500,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-padding": 1,
+        "visibility": "none",
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01
+      },
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [
+          "match",
+          ["get", "class"],
+          [
+            "ferry",
+            "golf",
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link",
+            "motorway",
+            "path",
+            "pedestrian",
+            "primary",
+            "secondary",
+            "street",
+            "street_limited",
+            "tertiary",
+            "track",
+            "trunk"
+          ],
+          false,
+          true
+        ],
+        [
+          "step",
+          ["zoom"],
+          ["==", ["geometry-type"], "Point"],
+          11,
+          [">", ["get", "len"], 5000],
+          12,
+          [">", ["get", "len"], 2500],
+          13,
+          true
+        ]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "road-label-small-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1.25,
+        "text-opacity": 0.7
+      },
+      "source-layer": "road"
+    },
+    {
+      "minzoom": 13,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 10, 20, 14],
+        "text-max-angle": 30,
+        "symbol-spacing": 500,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-padding": 1,
+        "visibility": "none",
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01
+      },
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [
+          "match",
+          ["get", "class"],
+          [
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link",
+            "pedestrian",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "step",
+          ["zoom"],
+          ["==", ["geometry-type"], "Point"],
+          11,
+          [">", ["get", "len"], 5000],
+          12,
+          [">", ["get", "len"], 2500],
+          13,
+          true
+        ]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "road-label-medium-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      },
+      "source-layer": "road"
+    },
+    {
+      "minzoom": 12,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 9, 10, 20, 16],
+        "text-max-angle": 30,
+        "symbol-spacing": 400,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-padding": 1,
+        "visibility": "none",
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01
+      },
+      "filter": [
+        "all",
+        [
+          "match",
+          ["get", "class"],
+          ["motorway", "primary", "secondary", "tertiary", "trunk"],
+          true,
+          false
+        ],
+        [
+          "step",
+          ["zoom"],
+          ["==", ["geometry-type"], "Point"],
+          11,
+          [">", ["get", "len"], 5000],
+          12,
+          [">", ["get", "len"], 2500],
+          13,
+          true
+        ]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "road-label-large-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      },
+      "source-layer": "road"
+    },
+    {
+      "id": "poi-scalerank2-LBDark",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["==", ["get", "filterrank"], 2],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 20, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      }
+    },
+    {
+      "id": "poi-parks-scalerank2-LBDark",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["==", ["get", "filterrank"], 2],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 20, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      }
+    },
+    {
+      "minzoom": 5,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-max-width": 7,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 13, 18, 18],
+        "visibility": "none"
+      },
+      "filter": [
+        "all",
+        ["<", ["get", "sizerank"], 13],
+        ["match", ["get", "class"], ["reservoir", "water"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "water-label-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)"
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "id": "poi-parks-scalerank1-LBDark",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["<=", ["get", "filterrank"], 1],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      }
+    },
+    {
+      "id": "poi-scalerank1-LBDark",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["<=", ["get", "filterrank"], 1],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      }
+    },
+    {
+      "minzoom": 10,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 12, 18, 18],
+        "icon-image": [
+          "step",
+          ["zoom"],
+          ["concat", ["get", "maki"], "-11"],
+          13,
+          ["concat", ["get", "maki"], "-15"]
+        ],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0.75],
+        "text-anchor": "top",
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "ref"]],
+          14,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 9
+      },
+      "filter": [
+        "all",
+        ["<=", ["get", "sizerank"], 14],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "airport-label-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 0.5,
+        "text-opacity": 0.7
+      },
+      "source-layer": "airport_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "maki"], "marker"],
+        ["match", ["get", "class"], ["aboriginal_lands", "landform"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islets-archipelago-aboriginal-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "type"], ["aboriginal_lands", "archipelago", "islet"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islets-archipelago-aboriginal-LBDark-2",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 12,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.1,
+        "text-max-width": 7,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-padding": 3,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 16, 16],
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "type"], ["neighbourhood", "quarter"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-neighbourhood-LBDark",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 11,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 7,
+        "text-padding": 3,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 11, 15, 18],
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "suburb"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-suburb-LBDark",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 10,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11.5, 15, 16],
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "hamlet"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-hamlet-LBDark",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1.25,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 11,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-max-width": 7,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11.5, 16, 18],
+        "text-offset": [0, 0],
+        "visibility": "none"
+      },
+      "maxzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "village"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-village-LBDark",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1.25,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 7,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 7, 11.5, 15, 20],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "town"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-town-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1.25,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "landform"],
+        ["==", ["get", "maki"], "marker"],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islands-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "island"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islands-LBDark-2",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 6, 12, 14, 22],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "symbolrank"], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], false, true],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-sm-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1.25,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 5, 12, 12, 22],
+        "text-anchor": "top",
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, 0.1]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "icon-image": "dot-10",
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "symbolrank"], [9, 10, 11], true, false],
+        ["match", ["get", "text_anchor"], ["right", "top", "top-right", "top-left"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-md-s-LBDark",
+      "paint": {
+        "text-halo-width": 1,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-color": "hsl(0, 0%, 0%)",
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 5, 12, 12, 22],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, -0.25]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-anchor": "bottom",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "icon-image": "dot-10",
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "symbolrank"], [9, 10, 11], true, false],
+        [
+          "match",
+          ["get", "text_anchor"],
+          ["bottom", "bottom-right", "bottom-left", "left"],
+          true,
+          false
+        ],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-md-n-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 4, 12, 10, 22],
+        "icon-image": "dot-11",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, 0.15]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-anchor": ["step", ["zoom"], "top", 8, "center"],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 8],
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "text_anchor"], ["right", "top", "top-right", "top-left"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-lg-s-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 4, 12, 10, 22],
+        "icon-image": "dot-11",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, -0.25]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-anchor": ["step", ["zoom"], "bottom", 8, "center"],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 8],
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        [
+          "match",
+          ["get", "text_anchor"],
+          ["bottom", "bottom-right", "bottom-left", "left"],
+          true,
+          false
+        ],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-lg-n-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0]
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 12, 6, 16],
+        "symbol-spacing": ["interpolate", ["linear"], ["zoom"], 4, 100, 6, 400],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "visibility": "none",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 5
+      },
+      "maxzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [">=", ["get", "sizerank"], 7],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-sm-ln-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 5,
+        "text-letter-spacing": 0.1,
+        "text-line-height": 1.5,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 12, 6, 16],
+        "visibility": "none"
+      },
+      "maxzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        [">=", ["get", "sizerank"], 7],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-sm-pt-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 2,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["exponential", 1.1], ["zoom"], 2, 12, 5, 20],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "visibility": "none",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 5
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [3, 4, 5, 6], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-md-ln-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 2,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 5,
+        "text-letter-spacing": 0.15,
+        "text-line-height": 1.5,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["exponential", 1.1], ["zoom"], 2, 14, 5, 20],
+        "visibility": "none"
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [3, 4, 5, 6], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-md-pt-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 14, 4, 30],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "visibility": "none",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.25,
+        "text-max-width": 4
+      },
+      "maxzoom": 4,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [1, 2], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-lg-ln-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 4,
+        "text-letter-spacing": 0.25,
+        "text-line-height": 1.5,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 14, 4, 30],
+        "visibility": "none"
+      },
+      "maxzoom": 4,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [1, 2], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-lg-pt-LBDark",
+      "paint": {
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 6, 10, 9, 14],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "abbr"]],
+          6,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 5,
+        "visibility": "none"
+      },
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "state"],
+        [">", ["get", "symbolrank"], 6],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "state-label-sm-LBDark",
+      "paint": {
+        "text-opacity": 0.7,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 8, 16],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "abbr"]],
+          5,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 6,
+        "visibility": "none"
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 6],
+        ["==", ["get", "class"], "state"],
+        [">", ["get", "symbolrank"], 5],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "state-label-md-LBDark",
+      "paint": {
+        "text-opacity": 0.7,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 4, 10, 7, 18],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-padding": 1,
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "abbr"]],
+          4,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 6,
+        "visibility": "none"
+      },
+      "maxzoom": 7,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 5],
+        ["==", ["get", "class"], "state"],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "state-label-lg-LBDark",
+      "paint": {
+        "text-opacity": 0.7,
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": ["to-string", ["get", "name_en"]],
+        "text-max-width": 6,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 5, 14, 9, 22],
+        "visibility": "none"
+      },
+      "maxzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "country"],
+        [">=", ["get", "symbolrank"], 13],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "country-label-sm-LBDark",
+      "paint": {
+        "text-halo-width": 1.25,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "iso_3166_1"]],
+          2,
+          ["to-string", ["get", "name_en"]]
+        ],
+        "text-max-width": 6,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 24],
+        "visibility": "none"
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "country"],
+        ["match", ["get", "symbolrank"], [4, 5, 6, 7, 8, 9, 10, 11, 12], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "country-label-md-LBDark",
+      "paint": {
+        "text-halo-width": 1.25,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": ["to-string", ["get", "name_en"]],
+        "text-max-width": ["interpolate", ["linear"], ["zoom"], 0, 5, 3, 6],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 10, 6, 24],
+        "visibility": "none"
+      },
+      "maxzoom": 7,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "country"],
+        ["match", ["get", "symbolrank"], [1, 2, 3], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "country-label-lg-LBDark",
+      "paint": {
+        "text-halo-width": 1.25,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.3)",
+        "text-color": "hsl(0, 0%, 0%)",
+        "text-opacity": 0.7
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 12,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-pitch-alignment": "viewport",
+        "text-max-angle": 30,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 12, 18, 16],
+        "visibility": "none"
+      },
+      "filter": [
+        "all",
+        ["match", ["get", "class"], ["canal", "river", "stream"], true, false],
+        ["match", ["get", "class"], ["canal", "river"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "waterway-label-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "id": "poi-scalerank3-LBLight",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["match", ["get", "filterrank"], [2, 3], true, false],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 11, 20, 13],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-padding": 1,
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      }
+    },
+    {
+      "id": "poi-parks-scalerank3-LBLight",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["match", ["get", "filterrank"], [2, 3], true, false],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16, 11, 20, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      }
+    },
+    {
+      "minzoom": 15,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 15, 10, 20, 13],
+        "text-max-angle": 30,
+        "symbol-spacing": 500,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-padding": 1,
+        "visibility": "none",
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01
+      },
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [
+          "match",
+          ["get", "class"],
+          [
+            "ferry",
+            "golf",
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link",
+            "motorway",
+            "path",
+            "pedestrian",
+            "primary",
+            "secondary",
+            "street",
+            "street_limited",
+            "tertiary",
+            "track",
+            "trunk"
+          ],
+          false,
+          true
+        ],
+        [
+          "step",
+          ["zoom"],
+          ["==", ["geometry-type"], "Point"],
+          11,
+          [">", ["get", "len"], 5000],
+          12,
+          [">", ["get", "len"], 2500],
+          13,
+          true
+        ]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "road-label-small-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "road"
+    },
+    {
+      "minzoom": 13,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 10, 20, 14],
+        "text-max-angle": 30,
+        "symbol-spacing": 500,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-padding": 1,
+        "visibility": "none",
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01
+      },
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [
+          "match",
+          ["get", "class"],
+          [
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link",
+            "pedestrian",
+            "street",
+            "street_limited"
+          ],
+          true,
+          false
+        ],
+        [
+          "step",
+          ["zoom"],
+          ["==", ["geometry-type"], "Point"],
+          11,
+          [">", ["get", "len"], 5000],
+          12,
+          [">", ["get", "len"], 2500],
+          13,
+          true
+        ]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "road-label-medium-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "road"
+    },
+    {
+      "minzoom": 12,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 9, 10, 20, 16],
+        "text-max-angle": 30,
+        "symbol-spacing": 400,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "text-padding": 1,
+        "visibility": "none",
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01
+      },
+      "filter": [
+        "all",
+        [
+          "match",
+          ["get", "class"],
+          ["motorway", "primary", "secondary", "tertiary", "trunk"],
+          true,
+          false
+        ],
+        [
+          "step",
+          ["zoom"],
+          ["==", ["geometry-type"], "Point"],
+          11,
+          [">", ["get", "len"], 5000],
+          12,
+          [">", ["get", "len"], 2500],
+          13,
+          true
+        ]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "road-label-large-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "road"
+    },
+    {
+      "id": "poi-scalerank2-LBLight",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["==", ["get", "filterrank"], 2],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 20, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      }
+    },
+    {
+      "id": "poi-parks-scalerank2-LBLight",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["==", ["get", "filterrank"], 2],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 20, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      }
+    },
+    {
+      "minzoom": 5,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-max-width": 7,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 13, 13, 18, 18],
+        "visibility": "none"
+      },
+      "filter": [
+        "all",
+        ["<", ["get", "sizerank"], 13],
+        ["match", ["get", "class"], ["reservoir", "water"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "water-label-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "id": "poi-parks-scalerank1-LBLight",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["<=", ["get", "filterrank"], 1],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          true,
+          false
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      }
+    },
+    {
+      "id": "poi-scalerank1-LBLight",
+      "type": "symbol",
+      "source": "composite",
+      "source-layer": "poi_label",
+      "filter": [
+        "all",
+        ["<=", ["get", "filterrank"], 1],
+        [
+          "match",
+          ["get", "maki"],
+          [
+            "campsite",
+            "cemetery",
+            "dog-park",
+            "garden",
+            "golf",
+            "park",
+            "picnic-site",
+            "playground",
+            "zoo"
+          ],
+          false,
+          true
+        ]
+      ],
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 12],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8
+      },
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      }
+    },
+    {
+      "minzoom": 10,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 12, 18, 18],
+        "icon-image": [
+          "step",
+          ["zoom"],
+          ["concat", ["get", "maki"], "-11"],
+          13,
+          ["concat", ["get", "maki"], "-15"]
+        ],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none",
+        "text-offset": [0, 0.75],
+        "text-anchor": "top",
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "ref"]],
+          14,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 9
+      },
+      "filter": [
+        "all",
+        ["<=", ["get", "sizerank"], 14],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "airport-label-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "airport_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "maki"], "marker"],
+        ["match", ["get", "class"], ["aboriginal_lands", "landform"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islets-archipelago-aboriginal-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 8,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "type"], ["aboriginal_lands", "archipelago", "islet"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islets-archipelago-aboriginal-LBLight-2",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 12,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.1,
+        "text-max-width": 7,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-padding": 3,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 16, 16],
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "type"], ["neighbourhood", "quarter"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-neighbourhood-LBLight",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 11,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 7,
+        "text-padding": 3,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 11, 15, 18],
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "suburb"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-suburb-LBLight",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 10,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11.5, 15, 16],
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "hamlet"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-hamlet-LBLight",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 11,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-max-width": 7,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11.5, 16, 18],
+        "visibility": "none"
+      },
+      "maxzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "village"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-village-LBLight",
+      "paint": {
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 7,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 7, 11.5, 15, 20],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "town"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-town-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "landform"],
+        ["==", ["get", "maki"], "marker"],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islands-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 18, 16],
+        "text-max-angle": 38,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.01,
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "island"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-islands-LBLight-2",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 6, 12, 14, 22],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [0, 0],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "symbolrank"], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], false, true],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-sm-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 5, 12, 12, 22],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, 0.1]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "symbolrank"], [9, 10, 11], true, false],
+        ["match", ["get", "text_anchor"], ["right", "top", "top-right", "top-left"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-md-s-LBLight",
+      "paint": {
+        "text-halo-width": 1,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-color": "hsl(0, 0%, 100%)",
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "layout": {
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 5, 12, 12, 22],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, -0.25]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "symbolrank"], [9, 10, 11], true, false],
+        [
+          "match",
+          ["get", "text_anchor"],
+          ["bottom", "bottom-right", "bottom-left", "left"],
+          true,
+          false
+        ],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-md-n-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, 0.15]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-anchor": ["step", ["zoom"], "center", 8, "center"],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 4, 12, 10, 22],
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 8],
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        ["match", ["get", "text_anchor"], ["right", "top", "top-right", "top-left"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-lg-s-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0],
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-offset": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.99,
+          ["literal", [0, -0.25]],
+          8,
+          ["literal", [0, 0]]
+        ],
+        "text-anchor": ["step", ["zoom"], "center", 8, "center"],
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 7,
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 4, 12, 10, 22],
+        "visibility": "none"
+      },
+      "maxzoom": 14,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 8],
+        ["==", ["get", "type"], "city"],
+        ["match", ["get", "class"], ["settlement", "settlement_subdivision"], true, false],
+        [
+          "match",
+          ["get", "text_anchor"],
+          ["bottom", "bottom-right", "bottom-left", "left"],
+          true,
+          false
+        ],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "place-city-lg-n-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1,
+        "icon-opacity": ["interpolate", ["linear"], ["zoom"], 7.99, 1, 8, 0]
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 12, 6, 16],
+        "symbol-spacing": ["interpolate", ["linear"], ["zoom"], 4, 100, 6, 400],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "visibility": "none",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.1,
+        "text-max-width": 5
+      },
+      "maxzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        [">=", ["get", "sizerank"], 7],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-sm-ln-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-opacity": 0.9,
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 5,
+        "text-letter-spacing": 0.1,
+        "text-line-height": 1.5,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 12, 6, 16],
+        "visibility": "none"
+      },
+      "maxzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        [">=", ["get", "sizerank"], 7],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-sm-pt-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-opacity": 0.9,
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 2,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["exponential", 1.1], ["zoom"], 2, 12, 5, 20],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "visibility": "none",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 5
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [3, 4, 5, 6], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-md-ln-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-opacity": 0.9,
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 2,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 5,
+        "text-letter-spacing": 0.15,
+        "text-line-height": 1.5,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["exponential", 1.1], ["zoom"], 2, 14, 5, 20],
+        "visibility": "none"
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [3, 4, 5, 6], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-md-pt-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-opacity": 0.9,
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-line-height": 1.1,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 14, 4, 30],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "symbol-placement": "line",
+        "visibility": "none",
+        "text-pitch-alignment": "viewport",
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-letter-spacing": 0.25,
+        "text-max-width": 4
+      },
+      "maxzoom": 4,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "LineString"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [1, 2], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-lg-ln-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-opacity": 0.9,
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]],
+        "text-max-width": 4,
+        "text-letter-spacing": 0.25,
+        "text-line-height": 1.5,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 14, 4, 30],
+        "visibility": "none"
+      },
+      "maxzoom": 4,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["match", ["get", "class"], ["ocean", "sea"], true, false],
+        ["match", ["get", "sizerank"], [1, 2], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "marine-label-lg-pt-LBLight",
+      "paint": {
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-opacity": 0.9,
+        "text-halo-width": 1
+      },
+      "source-layer": "natural_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 6, 10, 9, 14],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "abbr"]],
+          6,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 5,
+        "visibility": "none"
+      },
+      "maxzoom": 9,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "state"],
+        [">", ["get", "symbolrank"], 6],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "state-label-sm-LBLight",
+      "paint": {
+        "text-opacity": 0.9,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5, 10, 8, 16],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "abbr"]],
+          5,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 6,
+        "visibility": "none"
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 6],
+        ["==", ["get", "class"], "state"],
+        [">", ["get", "symbolrank"], 5],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "state-label-md-LBLight",
+      "paint": {
+        "text-opacity": 0.9,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 3,
+      "layout": {
+        "text-size": ["interpolate", ["linear"], ["zoom"], 4, 10, 7, 18],
+        "text-transform": "uppercase",
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-padding": 1,
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "abbr"]],
+          4,
+          ["to-string", ["coalesce", ["get", "name_en"], ["get", "name"]]]
+        ],
+        "text-letter-spacing": 0.15,
+        "text-max-width": 6,
+        "visibility": "none"
+      },
+      "maxzoom": 7,
+      "filter": [
+        "all",
+        ["<=", ["get", "symbolrank"], 5],
+        ["==", ["get", "class"], "state"],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "state-label-lg-LBLight",
+      "paint": {
+        "text-opacity": 0.9,
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-halo-width": 1
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": ["to-string", ["get", "name_en"]],
+        "text-max-width": 6,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["exponential", 0.9], ["zoom"], 5, 14, 9, 22],
+        "visibility": "none"
+      },
+      "maxzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "country"],
+        [">=", ["get", "symbolrank"], 13],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "country-label-sm-LBLight",
+      "paint": {
+        "text-halo-width": 1,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["to-string", ["get", "iso_3166_1"]],
+          2,
+          ["to-string", ["get", "name_en"]]
+        ],
+        "text-max-width": 6,
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 24],
+        "visibility": "none"
+      },
+      "maxzoom": 8,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "country"],
+        ["match", ["get", "symbolrank"], [4, 5, 6, 7, 8, 9, 10, 11, 12], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "country-label-md-LBLight",
+      "paint": {
+        "text-halo-width": 1,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    },
+    {
+      "minzoom": 1,
+      "layout": {
+        "text-field": ["to-string", ["get", "name_en"]],
+        "text-max-width": ["interpolate", ["linear"], ["zoom"], 0, 5, 3, 6],
+        "text-font": ["Open Sans SemiBold", "Arial Unicode MS Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 1, 10, 6, 24],
+        "visibility": "none"
+      },
+      "maxzoom": 7,
+      "filter": [
+        "all",
+        ["==", ["get", "class"], "country"],
+        ["match", ["get", "symbolrank"], [1, 2, 3], true, false],
+        ["match", ["get", "worldview"], ["all", "US"], true, false]
+      ],
+      "type": "symbol",
+      "source": "composite",
+      "id": "country-label-lg-LBLight",
+      "paint": {
+        "text-halo-width": 1,
+        "text-halo-color": "hsla(0, 0%, 0%, 0.3)",
+        "text-color": "hsl(0, 0%, 100%)",
+        "text-opacity": 0.9
+      },
+      "source-layer": "place_label"
+    }
+  ]
+}
