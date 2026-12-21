@@ -18,7 +18,7 @@ const BASEMAPS = [
     id: 'dark',
     type: 'basemap',
     name: 'Dark',
-    url: 'mapbox://styles/globalmangrovewatch/clgosax9c00hb01mjasccdds6',
+    url: 'mapbox://styles/globalmangrovewatch/cmbjdd74l00mh01qwdtpk2ltg',
   },
   {
     id: 'satellite',
