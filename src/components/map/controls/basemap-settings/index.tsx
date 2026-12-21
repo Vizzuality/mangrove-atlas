@@ -7,6 +7,7 @@ import Helper from '@/containers/help/helper';
 import Basemaps from '@/components/contextual/basemaps';
 import BasemapsContextualMapSettings from '@/components/contextual/contextual-basemaps';
 import HighResolutionExtentBasemap from '@/components/contextual/hi-res-extent-basemap';
+import MapDetails from '@/components/contextual/map-details';
 import PreserveUnits from '@/components/preserve-units';
 import {
   Dialog,
@@ -59,6 +60,10 @@ const BasemapSettings = () => {
               <Basemaps />
             </div>
           </Helper>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold tracking-[1px] uppercase">map details</p>
+            <MapDetails />
+          </div>
           <Helper
             className={{
               button: '-top-2 left-32 z-20',

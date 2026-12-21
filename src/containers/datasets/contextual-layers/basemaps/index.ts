@@ -12,13 +12,13 @@ const BASEMAPS = [
     id: 'light',
     type: 'basemap',
     name: 'Light',
-    url: 'mapbox://styles/globalmangrovewatch/clgp5mmhi00id01r75mtg34ep',
+    url: 'mapbox://styles/globalmangrovewatch/cm1ewp61n02i501pibyqigiq3',
   },
   {
     id: 'dark',
     type: 'basemap',
     name: 'Dark',
-    url: 'mapbox://styles/globalmangrovewatch/clgosax9c00hb01mjasccdds6',
+    url: 'mapbox://styles/globalmangrovewatch/cmbjdd74l00mh01qwdtpk2ltg',
   },
   {
     id: 'satellite',
