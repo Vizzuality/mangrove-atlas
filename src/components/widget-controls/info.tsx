@@ -1,7 +1,7 @@
 import { trackEvent } from '@/lib/analytics/ga';
 
 import { activeGuideAtom } from '@/store/guide';
-import { commercialFisheriesIndicatorAtom } from '@/store/widgets/commercial-fisheries';
+import { useCommercialFisheriesIndicator } from '@/store/widgets/commercial-fisheries';
 import { netChangeEndYear, netChangeStartYear } from '@/store/widgets/net-change';
 
 import { useAtomValue } from 'jotai';
@@ -24,12 +24,6 @@ import INFO_SVG from '@/svgs/ui/info';
 
 import { HELPER_POSITION } from './constants';
 
-// Widgets whose info panel depends on widget state, passed as props into the MDX
-// component. Year ranges (GMW-1039) are not hardcoded in the .mdx — each resolver
-// reads the widget's own React Query cache (already warm from the mounted widget;
-// the query key excludes year params, so `{}` hits the same cache with no extra
-// request) and passes min/max years. Commercial fisheries passes the selected
-// group (GMW-1227).
 type DynamicInfoProps = { Info: React.FC<Record<string, unknown>> };
 
 const toYearProps = (years?: number[]) => {
@@ -52,7 +46,7 @@ const NetChangeYearInfo = ({ Info }: DynamicInfoProps) => {
 };
 
 const CommercialFisheriesInfo = ({ Info }: DynamicInfoProps) => {
-  const indicator = useAtomValue(commercialFisheriesIndicatorAtom);
+  const [indicator] = useCommercialFisheriesIndicator();
   return <Info indicator={indicator} />;
 };
 

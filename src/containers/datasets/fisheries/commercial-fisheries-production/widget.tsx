@@ -5,9 +5,7 @@ import { formatAxis } from '@/lib/format';
 import { normalize } from '@/lib/utils';
 
 import { useSyncActiveLayers } from '@/store/layers';
-import { commercialFisheriesIndicatorAtom } from '@/store/widgets/commercial-fisheries';
-
-import { useAtom } from 'jotai';
+import { useCommercialFisheriesIndicator } from '@/store/widgets/commercial-fisheries';
 
 import WidgetHeader from '@/containers/widget/header';
 import NoData from '@/containers/widgets/no-data';
@@ -49,7 +47,7 @@ const cmp = (a: string, b: string) => {
 };
 
 const CommercialFisheriesProduction = () => {
-  const [selectedIndicator, setSelectedIndicator] = useAtom(commercialFisheriesIndicatorAtom);
+  const [selectedIndicator, setSelectedIndicator] = useCommercialFisheriesIndicator();
   const [, setActiveLayers] = useSyncActiveLayers();
 
   const { data, isFetched, isFetching } =
