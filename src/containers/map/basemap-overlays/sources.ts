@@ -1,11 +1,6 @@
 import type { BasemapId } from '@/containers/datasets/contextual-layers/basemaps';
 
-export const OVERLAY_STYLES = {
-  roads: 'mapbox://styles/globalmangrovewatch/cmtmwp5pd000501sd66o8493y',
-  labels: 'mapbox://styles/globalmangrovewatch/cmtmwgq9u000701si8tdm3c2r',
-} as const;
-
-export type OverlayStyleId = keyof typeof OVERLAY_STYLES;
+import type { OverlayStyleId } from './styles';
 
 export const BASEMAP_OVERLAY_IDS = ['roads', 'boundaries', 'labels'] as const;
 
@@ -31,7 +26,5 @@ export const BASEMAP_OVERLAYS: Record<BasemapOverlayId, OverlayConfig> = {
 };
 
 export const overlayAnchorId = (id: BasemapOverlayId) => `basemap-overlay-${id}`;
-
-export const overlayPrefix = (id: OverlayStyleId) => `basemap-overlay-${id}:`;
 
 export const OVERLAYS_BOTTOM_ID = 'basemap-overlays-bottom';

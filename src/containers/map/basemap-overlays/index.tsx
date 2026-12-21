@@ -3,16 +3,14 @@ import { Layer, Source, type LayerProps, type SourceProps } from 'react-map-gl';
 import { useSyncBasemap } from '@/store/map';
 import { useSyncAdminBoundaries, useSyncMapLabels, useSyncRoads } from '@/store/map-settings';
 
-import { useOverlayStyle, type OverlayStyle } from './hooks';
 import {
   BASEMAP_OVERLAY_IDS,
   BASEMAP_OVERLAYS,
-  OVERLAY_STYLES,
   OVERLAYS_BOTTOM_ID,
   overlayAnchorId,
   type BasemapOverlayId,
-  type OverlayStyleId,
 } from './sources';
+import { OVERLAY_STYLES, type OverlayStyle, type OverlayStyleId } from './styles';
 
 const STACK = [...BASEMAP_OVERLAY_IDS].reverse();
 
@@ -36,13 +34,10 @@ const OverlayAnchors = ({ beforeId }: { beforeId: string }) => (
   </>
 );
 
-const StyleSources = ({ data }: { data: OverlayStyle }) => (
-  <>
-    {data.sources.map(({ id, spec }) => (
-      <Source key={id} {...({ ...spec, id } as SourceProps)} />
-    ))}
-  </>
-);
+const sourcesOf = (styles: OverlayStyle[]) =>
+  Object.values(
+    Object.fromEntries(styles.flatMap(({ sources }) => sources.map((s) => [s.id, s])))
+  ) as OverlayStyle['sources'];
 
 const BasemapOverlays = ({ beforeId }: { beforeId: string }) => {
   const [roads] = useSyncRoads();
@@ -54,26 +49,25 @@ const BasemapOverlays = ({ beforeId }: { beforeId: string }) => {
   const styleNeeded = (style: OverlayStyleId) =>
     BASEMAP_OVERLAY_IDS.some((id) => visible[id] && BASEMAP_OVERLAYS[id].style === style);
 
-  const styles: Record<OverlayStyleId, OverlayStyle | undefined> = {
-    roads: useOverlayStyle('roads', styleNeeded('roads')).data,
-    labels: useOverlayStyle('labels', styleNeeded('labels')).data,
-  };
+  const sources = sourcesOf(
+    (Object.keys(OVERLAY_STYLES) as OverlayStyleId[])
+      .filter(styleNeeded)
+      .map((style) => OVERLAY_STYLES[style])
+  );
 
   return (
     <>
       <OverlayAnchors beforeId={beforeId} />
 
-      {(Object.keys(OVERLAY_STYLES) as OverlayStyleId[]).map((style) => {
-        const data = styles[style];
-        return styleNeeded(style) && data ? <StyleSources key={style} data={data} /> : null;
-      })}
+      {sources.map(({ id, spec }) => (
+        <Source key={id} {...({ ...spec, id } as SourceProps)} />
+      ))}
 
       {BASEMAP_OVERLAY_IDS.map((id) => {
         const { style, pick, forceVisible } = BASEMAP_OVERLAYS[id];
-        const data = styles[style];
-        if (!visible[id] || !data) return null;
+        if (!visible[id]) return null;
 
-        return data.layers
+        return OVERLAY_STYLES[style].layers
           .filter(({ studioId }) => pick(studioId, basemap))
           .map(({ layer }) => (
             <Layer
