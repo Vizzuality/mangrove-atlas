@@ -21,7 +21,7 @@
   "homepage": "https://github.com/Vizzuality/mangrove-atlas-data#readme",
   "dependencies": {
     "@google-cloud/bigquery": "^8.1.1",
-    "axios": "1.20.0",
+    "axios": "1.22.0",
     "crypto": "^1.0.1",
     "mapshaper": "0.7.90",
     "turf-reverse": "^1.0.0"
