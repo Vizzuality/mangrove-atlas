@@ -38,6 +38,16 @@ describe('excludeTrainingSites', () => {
     expect(excludeTrainingSites(sites).map((s) => s.id)).toEqual([1, 2, 4]);
   });
 
+  it('filters /widgets/sites rows the same way', () => {
+    const rows = [
+      { id: 1, site_area: null },
+      { id: 2, site_area: null, training: true },
+      { id: 3, site_area: null, training: false },
+    ];
+
+    expect(excludeTrainingSites(rows).map((s) => s.id)).toEqual([1, 3]);
+  });
+
   it('returns an empty list for a missing response', () => {
     expect(excludeTrainingSites(undefined)).toEqual([]);
   });

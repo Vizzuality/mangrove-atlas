@@ -11,6 +11,8 @@ export type DataDitesProperties = {
   socioeconomic_aims?: string;
   community_activities?: string;
   intervention_types?: string;
+  /** MRTT training/demo site. Missing on older sites; only `true` hides the site. */
+  training?: boolean | null;
 };
 
 export type Data = {

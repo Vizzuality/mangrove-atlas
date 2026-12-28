@@ -123,6 +123,7 @@ type UserLocationCreateBody = UserLocationCreateBodySystem | UserLocationCreateB
 export type MRTTSiteGeometryRow = {
   id: number;
   site_area: string | null;
+  training?: boolean | null;
 };
 
 export type MRTTSitesGeometryResponse = {
@@ -150,8 +151,9 @@ export const parseSiteGeometries = (rows: MRTTSiteGeometryRow[]): MRTTSiteGeomet
 };
 
 /** Training sites are MRTT practice data and must not show up in the platform. */
-export const excludeTrainingSites = (sites: UserSitesResponse = []): UserSitesResponse =>
-  sites.filter((site) => site.training !== true);
+export const excludeTrainingSites = <T extends { training?: boolean | null }>(
+  sites: T[] = []
+): T[] => sites.filter((site) => site.training !== true);
 
 export const fetchUserSites = () =>
   API.request<UserSitesResponse>({
@@ -163,7 +165,7 @@ const fetchMRTTSitesGeometries = () =>
   API.request<MRTTSitesGeometryResponse>({
     method: 'GET',
     url: '/widgets/sites',
-  }).then((r) => r.data);
+  }).then((r) => ({ ...r.data, data: excludeTrainingSites(r.data.data) }));
 
 const fetchUserLocations = () =>
   API.request<UserLocationsResponse>({
