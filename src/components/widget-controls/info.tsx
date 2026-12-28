@@ -1,6 +1,7 @@
 import { trackEvent } from '@/lib/analytics/ga';
 
 import { activeGuideAtom } from '@/store/guide';
+import { useCommercialFisheriesIndicator } from '@/store/widgets/commercial-fisheries';
 import { netChangeEndYear, netChangeStartYear } from '@/store/widgets/net-change';
 
 import { useAtomValue } from 'jotai';
@@ -23,24 +24,19 @@ import INFO_SVG from '@/svgs/ui/info';
 
 import { HELPER_POSITION } from './constants';
 
-// Widgets whose info panel shows a data-driven year range (GMW-1039). The year
-// list is not hardcoded in the .mdx — each resolver reads the widget's own React
-// Query cache (already warm from the mounted widget; the query key excludes year
-// params, so `{}` hits the same cache with no extra request) and passes min/max
-// years as props into the MDX component.
-type YearInfoProps = { Info: React.FC<Record<string, unknown>> };
+type DynamicInfoProps = { Info: React.FC<Record<string, unknown>> };
 
 const toYearProps = (years?: number[]) => {
   const sorted = [...(years ?? [])].sort((a, b) => a - b);
   return { years: sorted, minYear: sorted[0], maxYear: sorted.at(-1) };
 };
 
-const HabitatExtentYearInfo = ({ Info }: YearInfoProps) => {
+const HabitatExtentYearInfo = ({ Info }: DynamicInfoProps) => {
   const { data } = useMangroveHabitatExtent({});
   return <Info {...toYearProps(data?.years)} />;
 };
 
-const NetChangeYearInfo = ({ Info }: YearInfoProps) => {
+const NetChangeYearInfo = ({ Info }: DynamicInfoProps) => {
   // Mirror useSources: params carry the selected range, but the query key omits
   // it, so this reads the same cached response regardless of the values.
   const startYear = useAtomValue(netChangeStartYear);
@@ -49,14 +45,26 @@ const NetChangeYearInfo = ({ Info }: YearInfoProps) => {
   return <Info {...toYearProps(years)} />;
 };
 
-const YEAR_INFO: Record<string, React.FC<YearInfoProps>> = {
+const CommercialFisheriesInfo = ({ Info }: DynamicInfoProps) => {
+  const [indicator] = useCommercialFisheriesIndicator();
+  return <Info indicator={indicator} />;
+};
+
+const DYNAMIC_INFO: Record<string, React.FC<DynamicInfoProps>> = {
   mangrove_habitat_extent: HabitatExtentYearInfo,
   mangrove_net_change: NetChangeYearInfo,
+  mangrove_commercial_fisheries_production: CommercialFisheriesInfo,
+};
+
+export const InfoContent = ({ id }: { id: string }) => {
+  const Info = INFO[id];
+  const DynamicInfo = DYNAMIC_INFO[id];
+  if (!Info) return null;
+  return DynamicInfo ? <DynamicInfo Info={Info} /> : <Info />;
 };
 
 const Info = ({ id, content }) => {
   const Info = INFO[id];
-  const YearInfo = id ? YEAR_INFO[id] : undefined;
   const isHelpGuideActive = useAtomValue(activeGuideAtom);
   if (!Info && !content) return null;
 
@@ -93,7 +101,7 @@ const Info = ({ id, content }) => {
         <DialogTitle className="sr-only">Info</DialogTitle>
         <div className="no-scrollbar overflow-y-auto">
           {/* Supports external content or look by id for static info about widgets */}
-          {id && (YearInfo ? <YearInfo Info={Info} /> : <Info />)}
+          {id && <InfoContent id={id} />}
           {content && <>{decodedContent}</>}
         </div>
         <DialogClose />

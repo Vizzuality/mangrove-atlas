@@ -16,6 +16,7 @@ import { Dialog, DialogClose, DialogContent, DialogTrigger } from '@/components/
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import Slider from '@/components/ui/slider';
 import { Tooltip, TooltipContent, TooltipPortal, TooltipTrigger } from '@/components/ui/tooltip';
+import { InfoContent } from '@/components/widget-controls/info';
 import type { Layer } from 'types/layers';
 
 import CLOSE_SVG from '@/svgs/legend/close-legend';
@@ -183,7 +184,9 @@ const LegendControls = ({
           >
             <DialogTitle className="sr-only">Widget info</DialogTitle>
             <div className="no-scrollbar overflow-y-auto">
-              <div className="no-scrollbar overflow-y-auto">{WidgetInfo && <WidgetInfo />}</div>
+              <div className="no-scrollbar overflow-y-auto">
+                {WidgetInfo && <InfoContent id={widgetId} />}
+              </div>
             </div>
             <DialogClose onClose={() => setInfoDialogVisibility(false)} />
           </DialogContent>

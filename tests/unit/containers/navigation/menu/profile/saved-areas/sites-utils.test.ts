@@ -1,4 +1,8 @@
-import { parseSiteGeometries } from '@/containers/datasets/locations/user-locations';
+import {
+  excludeTrainingSites,
+  parseSiteGeometries,
+  type UserSitesResponse,
+} from '@/containers/datasets/locations/user-locations';
 import {
   groupSitesByLandscape,
   siteGeometryToBBox,
@@ -21,6 +25,23 @@ const square = {
     ],
   ],
 };
+
+describe('excludeTrainingSites', () => {
+  it('keeps sites without training or with training=false, drops training=true', () => {
+    const sites = [
+      { ...site(1, 10, 'Delta') },
+      { ...site(2, 10, 'Delta'), training: false },
+      { ...site(3, 10, 'Delta'), training: true },
+      { ...site(4, 10, 'Delta'), training: null },
+    ] as UserSitesResponse;
+
+    expect(excludeTrainingSites(sites).map((s) => s.id)).toEqual([1, 2, 4]);
+  });
+
+  it('returns an empty list for a missing response', () => {
+    expect(excludeTrainingSites(undefined)).toEqual([]);
+  });
+});
 
 describe('groupSitesByLandscape', () => {
   it('groups sites by landscape, preserving first-seen landscape order', () => {
