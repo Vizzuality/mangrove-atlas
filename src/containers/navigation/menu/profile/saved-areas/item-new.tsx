@@ -115,7 +115,7 @@ const LocationItemNew = ({ name, systemLocationId, locationType, disabled }: Pro
           return;
         }
 
-        await createUserLocationMutation.createUserLocation({
+        await createUserLocationMutation.mutateAsync({
           name: finalName,
           location_type: 'custom',
           custom_geometry,
@@ -131,7 +131,7 @@ const LocationItemNew = ({ name, systemLocationId, locationType, disabled }: Pro
         return;
       }
 
-      await createUserLocationMutation.createUserLocation({
+      await createUserLocationMutation.mutateAsync({
         name: finalName,
         location_type: 'system',
         location_id: systemLocationId,
@@ -152,7 +152,7 @@ const LocationItemNew = ({ name, systemLocationId, locationType, disabled }: Pro
   ]);
 
   const isDisabled = Boolean(
-    disabled || createUserLocationMutation.isLoading || isCurrentAreaSaved
+    disabled || createUserLocationMutation.isPending || isCurrentAreaSaved
   );
 
   return (
