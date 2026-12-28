@@ -13,6 +13,7 @@ import { useAtomValue } from 'jotai';
 import { useSyncLocation } from 'hooks/use-sync-location';
 
 import { useLocation } from '@/containers/datasets/locations/hooks';
+import { excludeTrainingSites } from '@/containers/datasets/locations/user-locations';
 
 import { Visibility } from '@/types/layers';
 import type { UseParamsOptions } from 'types/widget';
@@ -43,7 +44,10 @@ export function useMangroveRestorationSites(
         ...params,
         ...(filtersPending && { ...mapFilters }),
       },
-    }).then((response) => response.data);
+    }).then((response) => ({
+      ...response.data,
+      data: excludeTrainingSites(response.data.data),
+    }));
 
   return useQuery<DataResponse, Error, Data>({
     queryKey: ['restoration-sites', mapFilters, currentLocation, filtersPending],
