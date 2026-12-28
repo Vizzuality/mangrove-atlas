@@ -1,4 +1,10 @@
-import { useQuery, UseQueryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  useMutation,
+  UseMutationOptions,
+  useQuery,
+  useQueryClient,
+  UseQueryOptions,
+} from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 import type GeoJSON from 'geojson';
 
@@ -189,14 +195,19 @@ const deleteUserLocation = (id: UserLocation['id']) =>
 const userLocationsKeys = {
   all: ['user_locations'] as const,
   list: () => [...userLocationsKeys.all, 'list'] as const,
-  detail: (id: number) => [...userLocationsKeys.all, 'detail', id] as const,
+};
+
+const sitesKeys = {
+  all: ['sites'] as const,
+  user: () => [...sitesKeys.all, 'user'] as const,
+  geometries: () => [...sitesKeys.all, 'geometries'] as const,
 };
 
 export function useGetUserSites<T = UserSitesResponse>(
-  queryOptions?: Omit<UseQueryOptions<UserSitesResponse, Error, T>, 'queryKey' | 'queryFn'>
+  queryOptions: Omit<UseQueryOptions<UserSitesResponse, Error, T>, 'queryKey' | 'queryFn'> = {}
 ) {
   return useQuery<UserSitesResponse, Error, T>({
-    queryKey: ['user_sites'],
+    queryKey: sitesKeys.user(),
     queryFn: fetchUserSites,
     ...queryOptions,
   });
@@ -209,9 +220,7 @@ export function useGetMRTTSitesGeometries(
   > = {}
 ) {
   return useQuery<MRTTSitesGeometryResponse, Error, MRTTSiteGeometries>({
-    // Same key family as the restoration-sites widget so cache invalidation stays simple,
-    // but unfiltered: the widget keys include location + filters.
-    queryKey: ['restoration-sites', 'geometries'],
+    queryKey: sitesKeys.geometries(),
     queryFn: fetchMRTTSitesGeometries,
     select: ({ data }) => parseSiteGeometries(data),
     staleTime: 5 * 60 * 1000,
@@ -220,9 +229,9 @@ export function useGetMRTTSitesGeometries(
 }
 
 export function useGetUserLocations<T = UserLocationsResponse>(
-  queryOptions: Omit<UseQueryOptions<UserLocationsResponse, Error, T>, 'queryKey'> = {}
+  queryOptions: Omit<UseQueryOptions<UserLocationsResponse, Error, T>, 'queryKey' | 'queryFn'> = {}
 ) {
-  return useQuery({
+  return useQuery<UserLocationsResponse, Error, T>({
     queryKey: userLocationsKeys.list(),
     queryFn: fetchUserLocations,
     ...queryOptions,
@@ -246,49 +255,47 @@ const createUserLocation = async (body: UserLocationCreateBody) => {
   }
 };
 
-export function useCreateUserLocation() {
+type MutationOptions<TData, TVariables> = Omit<
+  UseMutationOptions<TData, Error, TVariables>,
+  'mutationFn'
+>;
+
+/** Refetches the saved-areas list, then runs the caller's own `onSuccess`. */
+function useInvalidateUserLocations<TData, TVariables>(
+  options: MutationOptions<TData, TVariables>
+): MutationOptions<TData, TVariables> {
   const qc = useQueryClient();
 
-  const mutation = useMutation({
-    mutationFn: async (body: UserLocationCreateBody) => {
-      return createUserLocation(body);
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: userLocationsKeys.list() });
-    },
-    onError: (err) => {
-      console.error('create mutation error', err);
-    },
-  });
-
   return {
-    createUserLocation: mutation.mutateAsync,
-    isLoading: mutation.isPending,
-    error: mutation.error,
+    ...options,
+    onSuccess: async (...args) => {
+      await qc.invalidateQueries({ queryKey: userLocationsKeys.list() });
+      return options.onSuccess?.(...args);
+    },
   };
 }
 
-export function useUpdateUserLocation() {
-  const qc = useQueryClient();
-
+export function useCreateUserLocation(
+  options: MutationOptions<{ data: UserLocation }, UserLocationCreateBody> = {}
+) {
   return useMutation({
-    mutationFn: ({ id, body }: { id: number; body: Partial<UserLocation> }) =>
-      updateUserLocation(id, body),
-    onSuccess: (_data, vars) => {
-      qc.invalidateQueries({ queryKey: userLocationsKeys.list() });
-      qc.invalidateQueries({ queryKey: userLocationsKeys.detail(vars.id) });
-    },
+    mutationFn: createUserLocation,
+    ...useInvalidateUserLocations(options),
   });
 }
 
-export function useDeleteUserLocation() {
-  const qc = useQueryClient();
-
+export function useUpdateUserLocation(
+  options: MutationOptions<{ data: UserLocation }, { id: number; body: Partial<UserLocation> }> = {}
+) {
   return useMutation({
-    mutationFn: (id: number) => deleteUserLocation(id),
-    onSuccess: (_data, id) => {
-      qc.invalidateQueries({ queryKey: userLocationsKeys.list() });
-      qc.removeQueries({ queryKey: userLocationsKeys.detail(id) });
-    },
+    mutationFn: ({ id, body }) => updateUserLocation(id, body),
+    ...useInvalidateUserLocations(options),
+  });
+}
+
+export function useDeleteUserLocation(options: MutationOptions<void, number> = {}) {
+  return useMutation({
+    mutationFn: deleteUserLocation,
+    ...useInvalidateUserLocations(options),
   });
 }
