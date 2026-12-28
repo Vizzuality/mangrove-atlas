@@ -260,7 +260,7 @@ type MutationOptions<TData, TVariables> = Omit<
   'mutationFn'
 >;
 
-/** Refetches the saved-areas list, then runs the caller's own `onSuccess`. */
+/** Refetches the saved-areas list in the background, then runs the caller's own `onSuccess`. */
 function useInvalidateUserLocations<TData, TVariables>(
   options: MutationOptions<TData, TVariables>
 ): MutationOptions<TData, TVariables> {
@@ -268,8 +268,8 @@ function useInvalidateUserLocations<TData, TVariables>(
 
   return {
     ...options,
-    onSuccess: async (...args) => {
-      await qc.invalidateQueries({ queryKey: userLocationsKeys.list() });
+    onSuccess: (...args) => {
+      void qc.invalidateQueries({ queryKey: userLocationsKeys.list() });
       return options.onSuccess?.(...args);
     },
   };
