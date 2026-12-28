@@ -33,12 +33,14 @@ class TreeHeightCalculationsClass extends BaseCalculation {
     const bands = ee.List(['height'])
     const reducerNames = reducers.getOutputs()
     const out_names = _getOutNames(bands, reducerNames);
+    // Reduce on the asset's native grid (~12 m for v4). bestEffort is only a safeguard for
+    // polygons above maxPixels; expected custom areas stay well below it.
     const reduced = image
           .reduceRegion({
             reducer: reducers,
             geometry: feature.geometry(),
-            scale: 30,
-            maxPixels: 256 * 256 * 16,
+            crs: image.projection(),
+            maxPixels: 1e9,
             bestEffort: true
           })
     return _formatOutput(image, reduced, out_names, histogramBucket);

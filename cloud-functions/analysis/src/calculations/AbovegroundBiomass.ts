@@ -20,11 +20,6 @@ class BiomassCalculationsClass extends BaseCalculation {
     // @TODO: this can be further simplified by ussing a recursive function
     const reducers = ee.Reducer.mean()
     .combine({
-      reducer2: ee.Reducer.sum(),
-      outputPrefix: '',
-      sharedInputs: true
-    })
-    .combine({
       reducer2: ee.Reducer.fixedHistogram({'min':0,'max':150,'steps':3})
       .combine({
         reducer2: ee.Reducer.fixedHistogram({'min':150,'max':250,'steps':1})
@@ -44,15 +39,28 @@ class BiomassCalculationsClass extends BaseCalculation {
     const bands = ee.List(['agb'])
     const reducerNames = reducers.getOutputs()
     const out_names = _getOutNames(bands, reducerNames);
+    // bestEffort is only a safeguard for polygons above maxPixels; expected custom areas stay
+    // well below it, so the reduction runs at 30 m.
+    const reducerOpt = {
+      geometry: feature.geometry(),
+      scale: 30,
+      maxPixels: 1e9,
+      bestEffort: true
+    }
     const reduced = image
           .reduceRegion({
-            reducer: reducers,
-            geometry: feature.geometry(),
-            scale: 30,
-            maxPixels: 256 * 256 * 16,
-            bestEffort: true
+            ...reducerOpt,
+            reducer: reducers
           })
-    return _formatOutput(image, reduced, out_names, histogramBucket);
+    // agb is a density (t/ha): weight each pixel by its area in ha so the sum is in t.
+    const total = image.select('agb')
+          .multiply(ee.Image.pixelArea().divide(10000))
+          .reduceRegion({
+            ...reducerOpt,
+            reducer: ee.Reducer.sum()
+          })
+          .get('agb')
+    return _formatOutput(image, reduced, out_names, histogramBucket, total);
   }
 }
 
@@ -69,17 +77,17 @@ function _remapHistogram(arr: ee.Array<ee.Array>, buckets: ee.Dictionary): ee.Ar
   ee.List([])
   );
 }
-function _formatOutput(im: ee.Image, elm: ee.Dictionary, out_names, histogramBucket): ee.Dictionary {
+function _formatOutput(im: ee.Image, elm: ee.Dictionary, out_names, histogramBucket, total): ee.Dictionary {
   const year = ee.Number.parse(ee.String(im.id()).split('_').get(-1))
 
   const histogramA = ee.List(_remapHistogram(
-    elm.getArray(out_names.get(2)),
+    elm.getArray(out_names.get(1)),
     histogramBucket));
   const histogramB = ee.List(_remapHistogram(
-    elm.getArray(out_names.get(3)),
+    elm.getArray(out_names.get(2)),
     histogramBucket));
   const histogramC = ee.List(_remapHistogram(
-    elm.getArray(out_names.get(4)),
+    elm.getArray(out_names.get(3)),
     histogramBucket));
 
   return ee.Dictionary({
@@ -94,7 +102,7 @@ function _formatOutput(im: ee.Image, elm: ee.Dictionary, out_names, histogramBuc
         'value':elm.get(out_names.get(0))})]),
       "total_aboveground_biomass": ee.List([ee.Dictionary({
         'year': year,
-        'value':elm.get(out_names.get(1))})])
+        'value':total})])
   }
   }).combine({'data': histogramA.cat(histogramB).cat(histogramC)});
 }
