@@ -1,0 +1,55 @@
+name: release-stable
+
+# Promotes the current release candidate on develop to a stable release
+# (8.1.0-rc.3 -> 8.1.0). Run it from the Actions tab once the latest rc has
+# been tested. It opens a "chore(develop): release X.Y.Z" PR into develop with
+# the version bump and a CHANGELOG section that merges every rc since the
+# previous stable release. Merging that PR makes the release-please workflow
+# publish vX.Y.Z as a full GitHub release; then fast-forward main to it.
+#
+# If the rc release PR is merged while this PR is open, run the workflow again:
+# it rebuilds the PR from the new rc.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-stable
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: develop
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - id: promote
+        run: node .github/scripts/release-stable.mjs promote
+      - name: Open release PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.promote.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" >/dev/null; then
+            echo "::error::Tag v${VERSION} already exists."
+            exit 1
+          fi
+          branch="release-stable--${VERSION}"
+          title="chore(develop): release ${VERSION}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -am "$title"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base develop --head "$branch" --title "$title" --body \
+              "Promotes the current release candidate to **${VERSION}**. Squash-merge it with this title unchanged: the release-please workflow publishes v${VERSION} when it sees it. Then fast-forward main to the merge commit."
+          fi

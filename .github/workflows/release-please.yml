@@ -4,9 +4,16 @@ name: release-please
 # (git merge --ff-only develop) so it never carries a unique release commit and
 # the develop -> main fast-forward is always possible.
 #
-# Cadence: normal commits produce rc pre-releases (2.0.0-rc.0, 2.0.0-rc.1, ...).
-# To graduate to a stable release, merge a commit with a `Release-As: 2.0.0`
-# footer, which makes release-please cut the stable tag on the same line.
+# develop gets release candidates: every push updates a "release X.Y.Z-rc.N"
+# PR, and merging it publishes a GitHub pre-release. The version follows
+# conventional commits: `fix:` bumps patch, `feat:` bumps minor, a breaking
+# change (`feat!:` or a `BREAKING CHANGE` footer) bumps major; while a version
+# is already a candidate, only the rc number moves unless the bump is bigger.
+#
+# Stable releases come from the release-stable workflow, which promotes the
+# current rc (8.1.0-rc.3 -> 8.1.0) through a "chore(develop): release X.Y.Z"
+# PR. When that PR is merged, the tag-stable job below publishes vX.Y.Z as a
+# full release. main is fast-forwarded only to stable release commits.
 
 on:
   push:
@@ -18,7 +25,42 @@ permissions:
   pull-requests: write
 
 jobs:
+  # Runs first so release-please finds the vX.Y.Z release the manifest now
+  # points at; otherwise it cannot tell where the next rc starts.
+  tag-stable:
+    runs-on: ubuntu-latest
+    steps:
+      - id: version
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          subject="${MESSAGE%%$'\n'*}"
+          pattern='^chore\(develop\): release ([0-9]+\.[0-9]+\.[0-9]+)( \(#[0-9]+\))?$'
+          if [[ "$subject" =~ $pattern ]]; then
+            echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.version
+        uses: actions/checkout@v6
+      - if: steps.version.outputs.version
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - if: steps.version.outputs.version
+        name: Publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "v${VERSION}" >/dev/null 2>&1; then
+            echo "v${VERSION} is already released."
+            exit 0
+          fi
+          node .github/scripts/release-stable.mjs notes "$VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "v${VERSION}" --target "$GITHUB_SHA" --title "v${VERSION}" \
+            --notes-file "$RUNNER_TEMP/notes.md" --latest
+
   release-please:
+    needs: tag-stable
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v4

@@ -6,7 +6,7 @@
       "release-type": "node",
       "changelog-path": "CHANGELOG.md",
       "prerelease": true,
-      "prerelease-type": "rc",
+      "prerelease-type": "rc.0",
       "versioning": "prerelease"
     }
   }
