@@ -5,7 +5,9 @@
     ".": {
       "release-type": "node",
       "changelog-path": "CHANGELOG.md",
-      "release-as": "8.0.0"
+      "prerelease": true,
+      "prerelease-type": "rc.0",
+      "versioning": "prerelease"
     }
   }
 }
