@@ -133,46 +133,50 @@ const SpeciesLocation = () => {
                 className="border-brand-400 w-full rounded-3xl text-sm placeholder:text-sm placeholder:text-black/85"
               />
             </div>
-            {/* Fades live on the non-scrolling list wrapper so they stay pinned while the group scrolls. */}
-            <CommandList
+            {/* Fades live on a non-scrolling wrapper so they stay pinned while the list scrolls. */}
+            <div
               className={cn('relative mt-2', {
                 'before:content before:pointer-events-none before:absolute before:top-0 before:right-4 before:left-0 before:z-10 before:h-5 before:w-full before:bg-linear-to-b before:from-white':
                   fade.top,
                 'after:content after:pointer-events-none after:absolute after:bottom-2 after:left-0 after:z-10 after:h-5 after:w-full after:bg-linear-to-t after:from-white':
                   fade.bottom,
               })}
-              aria-label="Species"
             >
-              <CommandEmpty>No results found.</CommandEmpty>
-              <CommandGroup
+              {/* The listbox is the scroll container; tabIndex gives keyboard users a way to scroll it. */}
+              <CommandList
                 ref={listRef}
                 onScroll={updateFade}
-                className="mb-2 flex h-full max-h-[170px] flex-col overflow-y-auto py-2"
+                tabIndex={0}
+                aria-label="Species"
+                className="focus-visible:outline-brand-800 mb-2 max-h-[170px] overflow-y-auto py-2 focus-visible:outline-2"
               >
-                {specieOptions.map((specie) => {
-                  const isSelected = specieSelected?.scientific_name === specie.value;
-                  return (
-                    <CommandItem
-                      key={specie.value}
-                      value={specie.value}
-                      onSelect={() => onSelectSpecies(specie.value)}
-                      className="flex cursor-pointer items-center gap-2.5 py-1"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'border-grey-400 flex size-5 shrink-0 items-center justify-center rounded-full border bg-white',
-                          { 'border-brand-800 border-2': isSelected }
-                        )}
+                <CommandEmpty>No results found.</CommandEmpty>
+                <CommandGroup>
+                  {specieOptions.map((specie) => {
+                    const isSelected = specieSelected?.scientific_name === specie.value;
+                    return (
+                      <CommandItem
+                        key={specie.value}
+                        value={specie.value}
+                        onSelect={() => onSelectSpecies(specie.value)}
+                        className="flex cursor-pointer items-center gap-2.5 py-1"
                       >
-                        {isSelected && <span className="bg-brand-800 size-2.5 rounded-full" />}
-                      </span>
-                      <span className="text-sm leading-5 text-black/85">{specie.label}</span>
-                    </CommandItem>
-                  );
-                })}
-              </CommandGroup>
-            </CommandList>
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'border-grey-400 flex size-5 shrink-0 items-center justify-center rounded-full border bg-white',
+                            { 'border-brand-800 border-2': isSelected }
+                          )}
+                        >
+                          {isSelected && <span className="bg-brand-800 size-2.5 rounded-full" />}
+                        </span>
+                        <span className="text-sm leading-5 text-black/85">{specie.label}</span>
+                      </CommandItem>
+                    );
+                  })}
+                </CommandGroup>
+              </CommandList>
+            </div>
           </Command>
         </>
       )}
