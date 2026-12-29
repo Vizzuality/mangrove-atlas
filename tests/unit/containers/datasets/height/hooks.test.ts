@@ -1,5 +1,10 @@
-import { getBars, getColorKeys, getData } from '@/containers/datasets/height/hooks';
-import type { Data } from '@/containers/datasets/height/types';
+import {
+  dropUnlabelledRows,
+  getBars,
+  getColorKeys,
+  getData,
+} from '@/containers/datasets/height/hooks';
+import type { Data, DataResponse } from '@/containers/datasets/height/types';
 
 const rows = [
   { indicator: '0-5', value: 25, year: 2020 },
@@ -33,6 +38,21 @@ describe('getData', () => {
     expect(row.year).toBe(2020);
     expect(row.label).toBe('5-10');
     expect(row.color).toBe('#8BA205');
+  });
+});
+
+describe('dropUnlabelledRows', () => {
+  it('drops rows with no indicator and keeps the rest of the response', () => {
+    const response = {
+      data: [...rows, { indicator: null, value: 6, year: 2020 }],
+      metadata: { year: [2020] },
+    } as unknown as DataResponse;
+
+    expect(dropUnlabelledRows(response)).toEqual({ data: rows, metadata: { year: [2020] } });
+  });
+
+  it('passes through a response without data', () => {
+    expect(dropUnlabelledRows(undefined)).toBeUndefined();
   });
 });
 

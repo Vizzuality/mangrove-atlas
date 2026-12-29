@@ -29,6 +29,10 @@ export const widgetSlug = 'tree-height';
 
 const COLORS = ['#C9BB42', '#8BA205', '#428710', '#0A6624', '#103C1F'];
 
+// The API can return a bucket with a null indicator, which the chart helpers can't label.
+export const dropUnlabelledRows = <T extends { data?: Data[] }>(response?: T): T =>
+  response?.data ? { ...response, data: response.data.filter((d) => !!d.indicator) } : response;
+
 export const getColorKeys = (data: Data[]) =>
   data?.reduce((acc, d, i) => {
     return {
@@ -98,7 +102,7 @@ export function useMangroveHeight(
           'widgets[]': 'mangrove_height',
         },
         signal,
-      }).then(({ data }) => data['mangrove_height']);
+      }).then(({ data }) => dropUnlabelledRows(data['mangrove_height']));
     }
 
     return API.request({
@@ -109,7 +113,7 @@ export function useMangroveHeight(
         ...params,
       },
       ...queryOptions,
-    }).then((response: AxiosResponse<DataResponse>) => response.data);
+    }).then((response: AxiosResponse<DataResponse>) => dropUnlabelledRows(response.data));
   };
 
   const query = useQuery({
