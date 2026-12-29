@@ -5,6 +5,10 @@ import { env } from 'env.mjs';
 const DEFAULTS = {
   'default-view': env.NEXT_PUBLIC_ENVIRONMENT !== 'production',
   'iucn-ecoregion': env.NEXT_PUBLIC_ENVIRONMENT === 'development',
+  // Map details toggles (labels, GMW country boundaries, admin boundaries, roads).
+  // Off (default everywhere): section hidden, every option stays at its default
+  // (only GMW country boundaries drawn).
+  'map-details': false,
 } as const;
 
 export type FeatureFlag = keyof typeof DEFAULTS;
