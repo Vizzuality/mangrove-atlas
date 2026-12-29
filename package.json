@@ -137,8 +137,9 @@
   "packageManager": "pnpm@10.33.0",
   "pnpm": {
     "overrides": {
-      "@tailwindcss/typography>postcss-selector-parser": "6.1.5",
-      "@react-email/components>@react-email/render": "2.2.0"
+      "@tailwindcss/typography>postcss-selector-parser": "6.1.6",
+      "@react-email/components>@react-email/render": "2.2.0",
+      "html-to-text>htmlparser2": "12.0.0"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",
