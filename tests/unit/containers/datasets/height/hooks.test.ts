@@ -1,5 +1,10 @@
-import { getBars, getColorKeys, getData } from '@/containers/datasets/height/hooks';
-import type { Data } from '@/containers/datasets/height/types';
+import {
+  fillMissingIndicator,
+  getBars,
+  getColorKeys,
+  getData,
+} from '@/containers/datasets/height/hooks';
+import type { Data, DataResponse } from '@/containers/datasets/height/types';
 
 const rows = [
   { indicator: '0-5', value: 25, year: 2020 },
@@ -33,6 +38,32 @@ describe('getData', () => {
     expect(row.year).toBe(2020);
     expect(row.label).toBe('5-10');
     expect(row.color).toBe('#8BA205');
+  });
+});
+
+describe('fillMissingIndicator', () => {
+  it('names a null-indicator row 20-65 and keeps its value', () => {
+    const response = {
+      data: [...rows, { indicator: null, value: 6, year: 2020 }],
+      metadata: { year: [2020] },
+    } as unknown as DataResponse;
+
+    expect(fillMissingIndicator(response)).toEqual({
+      data: [...rows, { indicator: '20-65', value: 6, year: 2020 }],
+      metadata: { year: [2020] },
+    });
+  });
+
+  it('lets getBars build every bar once the name is filled in', () => {
+    const filled = fillMissingIndicator({
+      data: [...rows, { indicator: null, value: 6, year: 2020 }],
+    } as unknown as DataResponse).data;
+
+    expect(getBars(filled, getColorKeys(filled))['20-65 m']).toMatchObject({ indicator: 2065 });
+  });
+
+  it('passes through a response without data', () => {
+    expect(fillMissingIndicator(undefined)).toBeUndefined();
   });
 });
 
