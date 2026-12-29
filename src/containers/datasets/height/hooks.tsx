@@ -29,9 +29,18 @@ export const widgetSlug = 'tree-height';
 
 const COLORS = ['#C9BB42', '#8BA205', '#428710', '#0A6624', '#103C1F'];
 
-// The API can return a bucket with a null indicator, which the chart helpers can't label.
-export const dropUnlabelledRows = <T extends { data?: Data[] }>(response?: T): T =>
-  response?.data ? { ...response, data: response.data.filter((d) => !!d.indicator) } : response;
+// TEMP FIX (GMW-1266): the API returns the 20-65 m bucket with `indicator: null` (its value is
+// still valid), and the chart helpers crash on the null name, taking the whole app down. Fill in
+// the missing name until the data is fixed, then remove this.
+const MISSING_INDICATOR = '20-65';
+
+export const fillMissingIndicator = <T extends { data?: Data[] }>(response?: T): T =>
+  response?.data
+    ? {
+        ...response,
+        data: response.data.map((d) => (d.indicator ? d : { ...d, indicator: MISSING_INDICATOR })),
+      }
+    : response;
 
 export const getColorKeys = (data: Data[]) =>
   data?.reduce((acc, d, i) => {
@@ -102,7 +111,7 @@ export function useMangroveHeight(
           'widgets[]': 'mangrove_height',
         },
         signal,
-      }).then(({ data }) => dropUnlabelledRows(data['mangrove_height']));
+      }).then(({ data }) => fillMissingIndicator(data['mangrove_height']));
     }
 
     return API.request({
@@ -113,7 +122,7 @@ export function useMangroveHeight(
         ...params,
       },
       ...queryOptions,
-    }).then((response: AxiosResponse<DataResponse>) => dropUnlabelledRows(response.data));
+    }).then((response: AxiosResponse<DataResponse>) => fillMissingIndicator(response.data));
   };
 
   const query = useQuery({

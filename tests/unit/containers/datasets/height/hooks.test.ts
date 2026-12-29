@@ -1,5 +1,5 @@
 import {
-  dropUnlabelledRows,
+  fillMissingIndicator,
   getBars,
   getColorKeys,
   getData,
@@ -41,18 +41,29 @@ describe('getData', () => {
   });
 });
 
-describe('dropUnlabelledRows', () => {
-  it('drops rows with no indicator and keeps the rest of the response', () => {
+describe('fillMissingIndicator', () => {
+  it('names a null-indicator row 20-65 and keeps its value', () => {
     const response = {
       data: [...rows, { indicator: null, value: 6, year: 2020 }],
       metadata: { year: [2020] },
     } as unknown as DataResponse;
 
-    expect(dropUnlabelledRows(response)).toEqual({ data: rows, metadata: { year: [2020] } });
+    expect(fillMissingIndicator(response)).toEqual({
+      data: [...rows, { indicator: '20-65', value: 6, year: 2020 }],
+      metadata: { year: [2020] },
+    });
+  });
+
+  it('lets getBars build every bar once the name is filled in', () => {
+    const filled = fillMissingIndicator({
+      data: [...rows, { indicator: null, value: 6, year: 2020 }],
+    } as unknown as DataResponse).data;
+
+    expect(getBars(filled, getColorKeys(filled))['20-65 m']).toMatchObject({ indicator: 2065 });
   });
 
   it('passes through a response without data', () => {
-    expect(dropUnlabelledRows(undefined)).toBeUndefined();
+    expect(fillMissingIndicator(undefined)).toBeUndefined();
   });
 });
 
