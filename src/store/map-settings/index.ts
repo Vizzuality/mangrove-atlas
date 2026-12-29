@@ -10,11 +10,15 @@ export function useSyncBasemapContextual() {
 export const fullScreenAtom = atom<boolean>(false);
 
 export function useSyncMapLabels() {
-  return useQueryState('labels', parseAsBoolean.withDefault(true));
+  return useQueryState('labels', parseAsBoolean.withDefault(false));
 }
 
 export function useSyncAdminBoundaries() {
-  return useQueryState('boundaries', parseAsBoolean.withDefault(true));
+  return useQueryState('boundaries', parseAsBoolean.withDefault(false));
+}
+
+export function useSyncCountryBoundaries() {
+  return useQueryState('country-boundaries', parseAsBoolean.withDefault(true));
 }
 
 export function useSyncRoads() {

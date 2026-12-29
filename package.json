@@ -47,13 +47,11 @@
     "@radix-ui/react-switch": "1.2.6",
     "@radix-ui/react-tabs": "1.1.16",
     "@radix-ui/react-tooltip": "1.2.11",
-    "@react-email/components": "1.0.12",
-    "@react-email/render": "2.2.0",
     "@t3-oss/env-nextjs": "0.13.11",
     "@tanstack/react-query": "5.101.2",
     "@turf/bbox": "6.5.0",
     "@types/mdx": "2.0.14",
-    "axios": "1.20.0",
+    "axios": "1.22.0",
     "chroma-js": "2.6.0",
     "class-variance-authority": "0.7.1",
     "classnames": "2.5.1",
@@ -137,8 +135,7 @@
   "packageManager": "pnpm@10.33.0",
   "pnpm": {
     "overrides": {
-      "@tailwindcss/typography>postcss-selector-parser": "6.1.5",
-      "@react-email/components>@react-email/render": "2.2.0"
+      "@tailwindcss/typography>postcss-selector-parser": "6.1.6"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",
