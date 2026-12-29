@@ -133,20 +133,21 @@ const SpeciesLocation = () => {
                 className="border-brand-400 w-full rounded-3xl text-sm placeholder:text-sm placeholder:text-black/85"
               />
             </div>
-            <CommandList className="relative mt-2" aria-label="Species">
+            {/* Fades live on the non-scrolling list wrapper so they stay pinned while the group scrolls. */}
+            <CommandList
+              className={cn('relative mt-2', {
+                'before:content before:pointer-events-none before:absolute before:top-0 before:right-4 before:left-0 before:z-10 before:h-5 before:w-full before:bg-linear-to-b before:from-white':
+                  fade.top,
+                'after:content after:pointer-events-none after:absolute after:bottom-2 after:left-0 after:z-10 after:h-5 after:w-full after:bg-linear-to-t after:from-white':
+                  fade.bottom,
+              })}
+              aria-label="Species"
+            >
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup
                 ref={listRef}
                 onScroll={updateFade}
-                className={cn(
-                  'space-y relative mb-2 flex h-full max-h-[170px] flex-col overflow-y-auto py-2',
-                  {
-                    'before:content before:pointer-events-none before:absolute before:top-0 before:right-4 before:left-0 before:z-10 before:h-5 before:w-full before:bg-linear-to-b before:from-white':
-                      fade.top,
-                    'after:content after:pointer-events-none after:absolute after:bottom-3 after:left-0 after:h-5 after:w-full after:bg-linear-to-t after:from-white':
-                      fade.bottom,
-                  }
-                )}
+                className="mb-2 flex h-full max-h-[170px] flex-col overflow-y-auto py-2"
               >
                 {specieOptions.map((specie) => {
                   const isSelected = specieSelected?.scientific_name === specie.value;
