@@ -6,9 +6,17 @@ import { LayerProps } from 'types/layers';
 
 import { useLayers, useSource } from './hooks';
 
-const MangrovesCountryBoundariesLayer = ({ beforeId, id, onAdd, onRemove }: LayerProps) => {
+type CountryBoundariesLayerProps = LayerProps & { visible?: boolean };
+
+const MangrovesCountryBoundariesLayer = ({
+  beforeId,
+  id,
+  onAdd,
+  onRemove,
+  visible = true,
+}: CountryBoundariesLayerProps) => {
   const SOURCE = useSource();
-  const LAYERS = useLayers({ id });
+  const LAYERS = useLayers({ id, visible });
 
   useEffect(() => {
     const ids = LAYERS.map((layer) => layer.id);

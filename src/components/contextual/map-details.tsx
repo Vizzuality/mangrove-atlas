@@ -1,6 +1,11 @@
 import cn from '@/lib/classnames';
 
-import { useSyncAdminBoundaries, useSyncMapLabels, useSyncRoads } from '@/store/map-settings';
+import {
+  useSyncAdminBoundaries,
+  useSyncCountryBoundaries,
+  useSyncMapLabels,
+  useSyncRoads,
+} from '@/store/map-settings';
 
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 
@@ -15,6 +20,7 @@ type MapDetailOption = {
 
 const MapDetails = () => {
   const [labels, setLabels] = useSyncMapLabels();
+  const [countryBoundaries, setCountryBoundaries] = useSyncCountryBoundaries();
   const [boundaries, setBoundaries] = useSyncAdminBoundaries();
   const [roads, setRoads] = useSyncRoads();
 
@@ -24,6 +30,12 @@ const MapDetails = () => {
       label: 'Labels',
       checked: labels,
       onChange: (checked) => setLabels(checked),
+    },
+    {
+      id: 'country-boundaries',
+      label: 'GMW country boundaries',
+      checked: countryBoundaries,
+      onChange: (checked) => setCountryBoundaries(checked),
     },
     {
       id: 'boundaries',

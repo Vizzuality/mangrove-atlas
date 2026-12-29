@@ -2,10 +2,12 @@ import { useCallback, useMemo } from 'react';
 
 import { Layer } from 'react-map-gl';
 
+import { isFeatureEnabled } from '@/lib/feature-flags';
 import { normalizeLayers } from '@/lib/layers/order';
 
 import { useSyncActiveLayers } from '@/store/layers';
 import { interactiveLayerIdsAtom } from '@/store/map';
+import { useSyncCountryBoundaries } from '@/store/map-settings';
 
 import { useAtom } from 'jotai';
 
@@ -25,6 +27,7 @@ const CountryBoundariesLayer = LAYERS['country-boundaries'];
 const LayerManagerContainer = () => {
   const [layers] = useSyncActiveLayers();
   const [, setInteractiveLayerIds] = useAtom(interactiveLayerIdsAtom);
+  const [countryBoundaries] = useSyncCountryBoundaries();
 
   const activeLayersIds = useMemo(() => layers?.map((l) => l?.id), [layers]);
 
@@ -79,6 +82,7 @@ const LayerManagerContainer = () => {
       <CountryBoundariesLayer
         id="country-boundaries-layer"
         beforeId="water"
+        visible={!isFeatureEnabled('map-details') || countryBoundaries}
         onAdd={handleAdd}
         onRemove={handleRemove}
       />
@@ -96,7 +100,7 @@ const LayerManagerContainer = () => {
           )
       )}
 
-      <BasemapOverlays beforeId={WIDGETS_BOTTOM_ID} />
+      {isFeatureEnabled('map-details') && <BasemapOverlays beforeId={WIDGETS_BOTTOM_ID} />}
 
       {LAYERS_FILTERED.map(
         (layer, i) =>

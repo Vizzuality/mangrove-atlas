@@ -1,4 +1,5 @@
 import cn from '@/lib/classnames';
+import { isFeatureEnabled } from '@/lib/feature-flags';
 
 import InfoHiRes from '@/containers/datasets/contextual-layers/hi-res-extent/info.mdx';
 import Info from '@/containers/datasets/contextual-layers/planet/info.mdx';
@@ -60,10 +61,12 @@ const BasemapSettings = () => {
               <Basemaps />
             </div>
           </Helper>
-          <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-[1px] uppercase">map details</p>
-            <MapDetails />
-          </div>
+          {isFeatureEnabled('map-details') && (
+            <div className="space-y-2">
+              <p className="text-xs font-semibold tracking-[1px] uppercase">map details</p>
+              <MapDetails />
+            </div>
+          )}
           <Helper
             className={{
               button: '-top-2 left-32 z-20',
