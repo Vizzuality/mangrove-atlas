@@ -4,9 +4,9 @@ name: release-please
 # (git merge --ff-only develop) so it never carries a unique release commit and
 # the develop -> main fast-forward is always possible.
 #
-# Cadence: normal commits produce rc pre-releases (2.0.0-rc.0, 2.0.0-rc.1, ...).
-# To graduate to a stable release, merge a commit with a `Release-As: 2.0.0`
-# footer, which makes release-please cut the stable tag on the same line.
+# Versioning is plain semver from conventional commits: `fix:` bumps patch,
+# `feat:` bumps minor, a breaking change (`feat!:` or a `BREAKING CHANGE`
+# footer) bumps major.
 
 on:
   push:
