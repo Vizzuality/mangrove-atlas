@@ -1,21 +1,13 @@
 import { NextResponse } from 'next/server';
 
-import { render } from '@react-email/render';
+import { contactEmailHtml, contactEmailSubject, contactEmailText } from '@/lib/contact-email';
+
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
 
-import { ContactUsEmail } from '@/components/contact/email-template';
 import { env } from 'env.mjs';
 
 export const dynamic = 'force-dynamic';
-
-export interface ContactEmailProps {
-  name: string;
-  email: string;
-  message: string;
-  organization?: string;
-  topic?: string;
-}
 
 const ContactBodySchema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -73,19 +65,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Email service unavailable' }, { status: 503 });
   }
 
-  const { name, email, message, organization, topic } = parsed.data;
+  const data = parsed.data;
 
   try {
-    const html = await render(ContactUsEmail({ name, email, message, organization, topic }));
-    const text = `Name: ${name}\nEmail: ${email}\nOrganization: ${organization ?? '-'}\nTopic: ${topic ?? '-'}\n\n${message}\n`;
-
     await transporter.sendMail({
       from: 'GMW <mrtt@globalmangrovewatch.org>',
-      to: pickRecipients(topic),
-      subject: `New message from ${name}`,
-      html,
-      text,
-      replyTo: email,
+      to: pickRecipients(data.topic),
+      subject: contactEmailSubject(data),
+      html: contactEmailHtml(data),
+      text: contactEmailText(data),
+      replyTo: data.email,
     });
   } catch (error) {
     console.error('Contact form: failed to send email', error);
