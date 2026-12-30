@@ -149,8 +149,6 @@ describe('getNetChangeSources', () => {
     expect(source).toMatchObject({
       id: 'net-change-2007',
       type: 'raster',
-      // Mapbox only reads lowercase minzoom/maxzoom; camelCase is ignored and
-      // the map requests non-existent tiles above z12.
       minzoom: 0,
       maxzoom: 12,
       bounds: MANGROVE_RASTER_BOUNDS,
