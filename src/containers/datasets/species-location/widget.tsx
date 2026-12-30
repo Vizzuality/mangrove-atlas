@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { trackEvent } from '@/lib/analytics/ga';
 import cn from '@/lib/classnames';
@@ -14,14 +14,6 @@ import { useLocation } from '@/containers/datasets/locations/hooks';
 import { useIsLayerActive } from '@/containers/widget/selector';
 import NoData from '@/containers/widgets/no-data';
 
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
 import Loading from '@/components/ui/loading';
 import { WIDGET_CARD_WRAPPER_STYLE, WIDGET_SENTENCE_STYLE } from '@/styles/widgets';
 
@@ -62,12 +54,21 @@ const SpeciesLocation = () => {
       trackEvent('Widget iteration - species location - select specie', {
         category: 'Widget iteration',
         action: 'Select',
-        label: `Widget iteration - species location - select specie ${specie}`,
-        value: specie,
+        label: `Widget iteration - species location - select specie ${specie?.scientific_name}`,
+        value: specie?.scientific_name,
       });
     },
     [species, setSpecie]
   );
+
+  const [search, setSearch] = useState('');
+  const radioName = useId();
+
+  const filteredOptions = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return specieOptions;
+    return specieOptions?.filter(({ label }) => label.toLowerCase().includes(query));
+  }, [specieOptions, search]);
 
   const totalLocations = useMemo(() => specieSelected?.location_ids?.length || 0, [specieSelected]);
 
@@ -87,7 +88,7 @@ const SpeciesLocation = () => {
 
   useEffect(() => {
     updateFade();
-  }, [updateFade, specieOptions]);
+  }, [updateFade, filteredOptions]);
 
   if (isFetched && !species?.length) return <NoData />;
 
@@ -125,65 +126,70 @@ const SpeciesLocation = () => {
               Species list is filtered by <span className="font-bold">{location}</span>
             </p>
           )}
-          <Command className="w-full">
-            <div className="w-full pt-6">
-              <CommandInput
+          <div className="w-full pt-6">
+            <div className="flex items-center p-0.5">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search species..."
-                onValueChange={() => requestAnimationFrame(updateFade)}
-                className="border-brand-400 w-full rounded-3xl text-sm placeholder:text-sm placeholder:text-black/85"
+                aria-label="Search species"
+                className="border-brand-400 focus:border-brand-800 flex h-11 w-full rounded-md border-2 bg-transparent py-3 text-2xl placeholder:text-2xl placeholder:text-black/60 focus:ring-0"
               />
             </div>
-            {/* Fades live on a non-scrolling wrapper so they stay pinned while the list scrolls. */}
+          </div>
+          {/* Fades live on a non-scrolling wrapper so they stay pinned while the list scrolls. */}
+          <div
+            className={cn('relative mt-2', {
+              'before:content before:pointer-events-none before:absolute before:top-0 before:right-4 before:left-0 before:z-10 before:h-5 before:w-full before:bg-linear-to-b before:from-white':
+                fade.top,
+              'after:content after:pointer-events-none after:absolute after:bottom-2 after:left-0 after:z-10 after:h-5 after:w-full after:bg-linear-to-t after:from-white':
+                fade.bottom,
+            })}
+          >
+            {/* Native radios instead of cmdk: cmdk auto-selects the first item on mount and calls
+                scrollIntoView, which scrolled the whole dashboard down. */}
             <div
-              className={cn('relative mt-2', {
-                'before:content before:pointer-events-none before:absolute before:top-0 before:right-4 before:left-0 before:z-10 before:h-5 before:w-full before:bg-linear-to-b before:from-white':
-                  fade.top,
-                'after:content after:pointer-events-none after:absolute after:bottom-2 after:left-0 after:z-10 after:h-5 after:w-full after:bg-linear-to-t after:from-white':
-                  fade.bottom,
-              })}
+              ref={listRef}
+              onScroll={updateFade}
+              className="mb-2 max-h-[170px] overflow-y-auto pt-2.5 pb-2"
             >
-              {/* Own scroll container: cmdk forces tabIndex=-1 on the listbox, so keyboard users
-                  need a focusable region to scroll it (axe scrollable-region-focusable). */}
-              <div
-                ref={listRef}
-                onScroll={updateFade}
-                // A scrollable region must be focusable so keyboard users can scroll it (WCAG 2.1.1).
-                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-                tabIndex={0}
-                role="region"
-                aria-label="Species list"
-                className="focus-visible:outline-brand-800 mb-2 max-h-[170px] overflow-y-auto py-2 focus-visible:outline-2"
-              >
-                <CommandList label="Species">
-                  <CommandEmpty>No results found.</CommandEmpty>
-                  <CommandGroup>
-                    {specieOptions.map((specie) => {
-                      const isSelected = specieSelected?.scientific_name === specie.value;
-                      return (
-                        <CommandItem
-                          key={specie.value}
+              {filteredOptions?.length ? (
+                <fieldset className="p-1">
+                  <legend className="sr-only">Species</legend>
+                  {filteredOptions.map((specie) => {
+                    const isSelected = specieSelected?.scientific_name === specie.value;
+                    return (
+                      <label
+                        key={specie.value}
+                        className="hover:bg-brand-100 flex cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1"
+                      >
+                        <input
+                          type="radio"
+                          name={radioName}
                           value={specie.value}
-                          onSelect={() => onSelectSpecies(specie.value)}
-                          className="flex cursor-pointer items-center gap-2.5 py-1"
+                          checked={isSelected}
+                          onChange={() => onSelectSpecies(specie.value)}
+                          className="peer sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="border-grey-400 peer-checked:border-brand-800 peer-focus-visible:outline-brand-800 flex size-5 shrink-0 items-center justify-center rounded-full border bg-white peer-checked:border-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
                         >
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              'border-grey-400 flex size-5 shrink-0 items-center justify-center rounded-full border bg-white',
-                              { 'border-brand-800 border-2': isSelected }
-                            )}
-                          >
-                            {isSelected && <span className="bg-brand-800 size-2.5 rounded-full" />}
-                          </span>
-                          <span className="text-sm leading-5 text-black/85">{specie.label}</span>
-                        </CommandItem>
-                      );
-                    })}
-                  </CommandGroup>
-                </CommandList>
-              </div>
+                          {isSelected && <span className="bg-brand-800 size-2.5 rounded-full" />}
+                        </span>
+                        <span className="text-sm leading-5 text-black/85">{specie.label}</span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : (
+                <p role="status" className="py-6 text-center text-sm">
+                  No results found.
+                </p>
+              )}
             </div>
-          </Command>
+          </div>
         </>
       )}
     </div>
