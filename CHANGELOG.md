@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [8.0.1-rc.0](https://github.com/Vizzuality/mangrove-atlas/compare/v8.0.0...v8.0.1-rc.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* make species location list scrollable ([#1809](https://github.com/Vizzuality/mangrove-atlas/issues/1809)) ([9ee7c3d](https://github.com/Vizzuality/mangrove-atlas/commit/9ee7c3d262e60d046ed2631b4542261422ef4955))
+
 ## [8.0.0](https://github.com/Vizzuality/mangrove-atlas/compare/v2.0.0...v8.0.0) (2026-12-29)
 
 Promotes [8.0.0-rc.11](https://github.com/Vizzuality/mangrove-atlas/releases/tag/v8.0.0-rc.11) to stable.
