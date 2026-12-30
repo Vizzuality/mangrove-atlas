@@ -142,40 +142,46 @@ const SpeciesLocation = () => {
                   fade.bottom,
               })}
             >
-              {/* The listbox is the scroll container; tabIndex gives keyboard users a way to scroll it. */}
-              <CommandList
+              {/* Own scroll container: cmdk forces tabIndex=-1 on the listbox, so keyboard users
+                  need a focusable region to scroll it (axe scrollable-region-focusable). */}
+              <div
                 ref={listRef}
                 onScroll={updateFade}
+                // A scrollable region must be focusable so keyboard users can scroll it (WCAG 2.1.1).
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
                 tabIndex={0}
-                aria-label="Species"
+                role="region"
+                aria-label="Species list"
                 className="focus-visible:outline-brand-800 mb-2 max-h-[170px] overflow-y-auto py-2 focus-visible:outline-2"
               >
-                <CommandEmpty>No results found.</CommandEmpty>
-                <CommandGroup>
-                  {specieOptions.map((specie) => {
-                    const isSelected = specieSelected?.scientific_name === specie.value;
-                    return (
-                      <CommandItem
-                        key={specie.value}
-                        value={specie.value}
-                        onSelect={() => onSelectSpecies(specie.value)}
-                        className="flex cursor-pointer items-center gap-2.5 py-1"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            'border-grey-400 flex size-5 shrink-0 items-center justify-center rounded-full border bg-white',
-                            { 'border-brand-800 border-2': isSelected }
-                          )}
+                <CommandList label="Species">
+                  <CommandEmpty>No results found.</CommandEmpty>
+                  <CommandGroup>
+                    {specieOptions.map((specie) => {
+                      const isSelected = specieSelected?.scientific_name === specie.value;
+                      return (
+                        <CommandItem
+                          key={specie.value}
+                          value={specie.value}
+                          onSelect={() => onSelectSpecies(specie.value)}
+                          className="flex cursor-pointer items-center gap-2.5 py-1"
                         >
-                          {isSelected && <span className="bg-brand-800 size-2.5 rounded-full" />}
-                        </span>
-                        <span className="text-sm leading-5 text-black/85">{specie.label}</span>
-                      </CommandItem>
-                    );
-                  })}
-                </CommandGroup>
-              </CommandList>
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              'border-grey-400 flex size-5 shrink-0 items-center justify-center rounded-full border bg-white',
+                              { 'border-brand-800 border-2': isSelected }
+                            )}
+                          >
+                            {isSelected && <span className="bg-brand-800 size-2.5 rounded-full" />}
+                          </span>
+                          <span className="text-sm leading-5 text-black/85">{specie.label}</span>
+                        </CommandItem>
+                      );
+                    })}
+                  </CommandGroup>
+                </CommandList>
+              </div>
             </div>
           </Command>
         </>
