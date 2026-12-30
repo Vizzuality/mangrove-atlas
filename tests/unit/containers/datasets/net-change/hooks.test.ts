@@ -1,3 +1,4 @@
+import { MANGROVE_RASTER_BOUNDS } from '@/containers/datasets/constants';
 import {
   formatAxisTick,
   getEvenlySpacedTicks,
@@ -148,8 +149,11 @@ describe('getNetChangeSources', () => {
     expect(source).toMatchObject({
       id: 'net-change-2007',
       type: 'raster',
-      minZoom: 0,
-      maxZoom: 12,
+      // Mapbox only reads lowercase minzoom/maxzoom; camelCase is ignored and
+      // the map requests non-existent tiles above z12.
+      minzoom: 0,
+      maxzoom: 12,
+      bounds: MANGROVE_RASTER_BOUNDS,
     });
     expect(source.tiles).toEqual([
       'https://storage.googleapis.com/mangrove_atlas/staging/tilesets/gain-loss-v4/2007/{z}/{x}/{y}.png',

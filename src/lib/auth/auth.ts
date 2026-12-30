@@ -1,6 +1,8 @@
 import type { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
+import { env } from 'env.mjs';
+
 import type { UserSettings } from 'services/auth';
 
 declare module 'next-auth/jwt' {
@@ -44,7 +46,7 @@ export const SESSION_COOKIE_NAME = isProd
 
 export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
-  debug: process.env.NEXT_PUBLIC_ENVIRONMENT !== 'production',
+  debug: env.NEXTAUTH_DEBUG === 'true',
   session: { strategy: 'jwt' },
 
   providers: [

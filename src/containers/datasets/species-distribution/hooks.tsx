@@ -156,6 +156,7 @@ export function useLayers({
       id: `${id}-border`,
       source: 'species_richness',
       'source-layer': 'Species_richness',
+      filter: ['has', 'sp_count'],
       type: 'line',
       paint: {
         'line-color': [
@@ -185,6 +186,9 @@ export function useLayers({
         ],
         'line-width': 1,
         'line-opacity': opacity * 0.6,
+      },
+      layout: {
+        visibility,
       },
     },
   ];

@@ -14,6 +14,7 @@ import { useAtomValue } from 'jotai';
 import type { AnalysisResponse } from 'hooks/analysis';
 import { useSyncLocation } from 'hooks/use-sync-location';
 
+import { MANGROVE_RASTER_BOUNDS } from '@/containers/datasets/constants';
 import { useLocation } from '@/containers/datasets/locations/hooks';
 
 import ChartTick from '@/components/chart/chart-tick';
@@ -423,8 +424,9 @@ export function getNetChangeSources(
     tiles: [
       `https://storage.googleapis.com/mangrove_atlas/staging/tilesets/gain-loss-v4/${year}/{z}/{x}/{y}.png`,
     ],
-    minZoom: 0,
-    maxZoom: 12,
+    minzoom: 0,
+    maxzoom: 12,
+    bounds: MANGROVE_RASTER_BOUNDS,
   }));
 }
 
