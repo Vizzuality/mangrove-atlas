@@ -10,6 +10,7 @@ import { useAtomValue } from 'jotai';
 import type { AnalysisResponse } from 'hooks/analysis';
 import { useSyncLocation } from 'hooks/use-sync-location';
 
+import { MANGROVE_RASTER_BOUNDS } from '@/containers/datasets/constants';
 import { useLocation } from '@/containers/datasets/locations/hooks';
 
 import { Visibility } from '@/types/layers';
@@ -102,6 +103,7 @@ export function useSource(): SourceProps {
     ],
     minzoom: 0,
     maxzoom: 12,
+    bounds: MANGROVE_RASTER_BOUNDS,
   };
 }
 export function useLayer({

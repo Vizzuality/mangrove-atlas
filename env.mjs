@@ -23,6 +23,8 @@ export const env = createEnv({
     SMTP_PASSWORD: z.string().optional(),
     SMTP_PORT: z.coerce.number().optional(),
     SMTP_USER_NAME: z.string().optional(),
+    // Set to 'true' to turn on next-auth debug logging (off by default: it warns on every start).
+    NEXTAUTH_DEBUG: z.enum(['true', 'false']).optional(),
   },
   /*
    * Environment variables available on the client (and server).
@@ -75,6 +77,7 @@ export const env = createEnv({
     SMTP_PASSWORD: process.env.SMTP_PASSWORD,
     SMTP_PORT: process.env.SMTP_PORT,
     SMTP_USER_NAME: process.env.SMTP_USER_NAME,
+    NEXTAUTH_DEBUG: process.env.NEXTAUTH_DEBUG,
     NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
     NEXT_PUBLIC_FEATURED_FLAGS: process.env.NEXT_PUBLIC_FEATURED_FLAGS,
     NEXT_PUBLIC_ENVIRONMENT: process.env.NEXT_PUBLIC_ENVIRONMENT,

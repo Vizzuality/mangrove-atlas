@@ -4,6 +4,7 @@ import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query
 
 import { useSyncLocation } from 'hooks/use-sync-location';
 
+import { MANGROVE_RASTER_BOUNDS } from '@/containers/datasets/constants';
 import { useLocation } from '@/containers/datasets/locations/hooks';
 
 import { Visibility } from '@/types/layers';
@@ -81,6 +82,7 @@ export function useSource({ filter }: { filter?: Data['indicator'] }): RasterSou
     tiles: [tiles[key]],
     minzoom: 0,
     maxzoom: 12,
+    bounds: MANGROVE_RASTER_BOUNDS,
   };
 }
 
