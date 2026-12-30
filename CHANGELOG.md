@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [8.0.1-rc.1](https://github.com/Vizzuality/mangrove-atlas/compare/v8.0.1-rc.0...v8.0.1-rc.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* make species list scroll region keyboard focusable ([#1811](https://github.com/Vizzuality/mangrove-atlas/issues/1811)) ([dad04ab](https://github.com/Vizzuality/mangrove-atlas/commit/dad04abe0f7c63bf9ee6f236ddd464bd714d57e7))
+
 ## [8.0.1-rc.0](https://github.com/Vizzuality/mangrove-atlas/compare/v8.0.0...v8.0.1-rc.0) (2026-12-30)
 
 
